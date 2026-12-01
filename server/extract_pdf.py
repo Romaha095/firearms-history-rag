@@ -4,7 +4,6 @@ import json
 from pathlib import Path
 import re
 import sys
-from uuid import uuid4
 
 import pymupdf
 
@@ -91,10 +90,10 @@ def run(manifest_path, project_root, output_root):
         raise ValueError("Invalid document ID in manifest")
     if len(set(ids)) != len(ids):
         raise ValueError("Duplicate document IDs in manifest")
-    run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid4().hex[:8]
-    run_dir = output_root / run_id
+    run_id = "extraction"
+    run_dir = output_root
     output_dir = run_dir / "documents"
-    output_dir.mkdir(parents=True, exist_ok=False)
+    output_dir.mkdir(parents=True, exist_ok=True)
     results = []
     for record in records:
         document_id = record["document_id"]

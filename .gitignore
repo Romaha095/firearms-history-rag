@@ -1,4 +1,5 @@
 /docs/
+/tests/
 *.md
 .venv*/
 __pycache__/

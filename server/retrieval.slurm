@@ -10,6 +10,4 @@
 #SBATCH --error=firearms_retrieval_%j.err
 #SBATCH --time=02:00:00
 
-export RAG_ROLE=retrieval
-export RAG_PYTHON="$SLURM_SUBMIT_DIR/.venv-models/bin/python"
-exec bash "$SLURM_SUBMIT_DIR/server/models.slurm"
+python -m uvicorn model_api:app --host 127.0.0.1 --port 8000

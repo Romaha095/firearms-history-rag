@@ -4,5 +4,4 @@
 #SBATCH --error=firearms_extract_%j.err
 #SBATCH --time=02:00:00
 
-cd "$SLURM_SUBMIT_DIR" || exit 1
-exec .venv-models/bin/python server/extract_pdf.py
+python extract_pdf.py

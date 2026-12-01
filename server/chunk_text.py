@@ -4,7 +4,6 @@ import json
 from pathlib import Path
 import re
 import sys
-from uuid import uuid4
 
 from tokenizers import Tokenizer
 
@@ -57,9 +56,9 @@ def run(input_dir, output_root, tokenizer_path, max_tokens, overlap):
     tokenizer = Tokenizer.from_file(str(tokenizer_path))
     tokenizer.no_truncation()
     tokenizer.no_padding()
-    run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid4().hex[:8]
-    run_dir = output_root / run_id
-    run_dir.mkdir(parents=True, exist_ok=False)
+    run_id = "chunks"
+    run_dir = output_root
+    run_dir.mkdir(parents=True, exist_ok=True)
     document_stats = []
     total_chunks = 0
     with (run_dir / "chunks.jsonl").open("w", encoding="utf-8") as output:

@@ -4,5 +4,4 @@
 #SBATCH --error=firearms_smoke_%j.err
 #SBATCH --time=00:10:00
 
-cd "$SLURM_SUBMIT_DIR" || exit 1
-exec .venv-models/bin/python server/smoke_models.py "$@"
+python smoke_models.py "$@"

@@ -10,6 +10,4 @@
 #SBATCH --error=firearms_judge_%j.err
 #SBATCH --time=02:00:00
 
-export RAG_ROLE=judge
-export RAG_PYTHON="$SLURM_SUBMIT_DIR/.venv-models/bin/python"
-exec bash "$SLURM_SUBMIT_DIR/server/models.slurm"
+python -m vllm.entrypoints.openai.api_server --model models/judge --served-model-name judge --host 127.0.0.1 --port 8102 --dtype bfloat16 --max-model-len 8192 --max-num-seqs 1 --gpu-memory-utilization 0.94 --kv-cache-dtype bfloat16 --language-model-only --no-disable-hybrid-kv-cache-manager --enforce-eager
