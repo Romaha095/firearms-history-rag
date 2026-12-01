@@ -4,6 +4,7 @@ from pathlib import Path
 from huggingface_hub import snapshot_download
 
 from model_sources import MODEL_SOURCES
+from prepare_judge_config import prepare
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -31,6 +32,7 @@ def main():
                 local_dir=root / "judge-tokenizer",
                 allow_patterns=["*.json", "*.model", "*.jinja", "*.txt"],
             )
+            prepare(root)
             continue
         snapshot_download(
             repo_id=repository,
