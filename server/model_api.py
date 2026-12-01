@@ -1,5 +1,6 @@
 from contextlib import asynccontextmanager
 import os
+import sqlite3
 from pathlib import Path
 from threading import Lock
 from typing import Literal
@@ -9,12 +10,19 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
+if __package__:
+    from . import search
+else:
+    import search
+
 
 MODEL_ROOT = Path(os.environ.get("RAG_MODELS_DIR", Path(__file__).resolve().parent / "models"))
 ANSWER_URL = os.environ.get("RAG_ANSWER_URL", "http://127.0.0.1:8101")
 JUDGE_URL = os.environ.get("RAG_JUDGE_URL", "http://127.0.0.1:8102")
 REQUEST_TIMEOUT = float(os.environ.get("RAG_REQUEST_TIMEOUT", "300"))
 MODEL_LOCK = Lock()
+INDEX_DIR = Path(os.environ.get("RAG_INDEX_DIR", Path(__file__).resolve().parent / "artifacts/indexes"))
+INDEX_PATH = os.environ.get("RAG_INDEX_PATH")
 
 
 class ChatRequest(BaseModel):
@@ -28,6 +36,14 @@ class ChatRequest(BaseModel):
 class EmbeddingRequest(BaseModel):
     input: list[str] = Field(min_length=1, max_length=128)
     kind: Literal["query", "document"] = "document"
+
+
+class SearchRequest(BaseModel):
+    query: str = Field(min_length=1, max_length=4000)
+    mode: Literal["hybrid", "dense"] = "hybrid"
+    limit: int = Field(default=10, ge=1, le=100)
+    candidates: int = Field(default=50, ge=1, le=200)
+    document_ids: list[str] | None = Field(default=None, max_length=100)
 
 
 class RerankRequest(BaseModel):
@@ -127,3 +143,27 @@ async def rerank(request: RerankRequest):
     scores = await run_in_threadpool(compute_ranking, request.query, request.documents)
     ranking = sorted(({"index": index, "score": score} for index, score in enumerate(scores)), key=lambda item: item["score"], reverse=True)
     return {"model": "Qwen3-Reranker-4B", "results": ranking}
+
+
+def perform_search(request):
+    index = search.select_index(INDEX_PATH, INDEX_DIR)
+    vector = compute_embeddings([request.query], "query")[0]
+    return search.search(index, request.query, vector, request.limit, request.candidates, request.mode, request.document_ids)
+
+
+@app.post("/search")
+async def search_documents(request: SearchRequest):
+    if not request.query.strip():
+        raise HTTPException(status_code=422, detail="Query must not be blank")
+    if request.limit > request.candidates:
+        raise HTTPException(status_code=422, detail="limit must not exceed candidates")
+    if request.document_ids is not None and (not request.document_ids or any(not item.strip() for item in request.document_ids)):
+        raise HTTPException(status_code=422, detail="document_ids must contain nonempty IDs")
+    if getattr(app.state, "embedding", None) is None:
+        raise HTTPException(status_code=503, detail="Embedding model is unavailable")
+    try:
+        return await run_in_threadpool(perform_search, request)
+    except FileNotFoundError as error:
+        raise HTTPException(status_code=503, detail=str(error)) from error
+    except (sqlite3.Error, ValueError, KeyError) as error:
+        raise HTTPException(status_code=500, detail="Search index is invalid or unreadable") from error
