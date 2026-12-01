@@ -1,6 +1,7 @@
 PyMuPDF==1.26.7
 tokenizers==0.23.2
 vllm==0.32.0
+vllm-gguf-plugin
 sentence-transformers>=5.4,<6
 fastapi>=0.115,<1
 uvicorn>=0.32,<1

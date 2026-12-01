@@ -10,4 +10,4 @@
 #SBATCH --error=firearms_answer_%j.err
 #SBATCH --time=02:00:00
 
-python -m vllm.entrypoints.openai.api_server --model models/answer --served-model-name answer --host 127.0.0.1 --port 8101 --dtype bfloat16 --max-model-len 8192 --max-num-seqs 1 --gpu-memory-utilization 0.94 --kv-cache-dtype bfloat16 --language-model-only --enforce-eager
+python -m vllm.entrypoints.openai.api_server --model models/answer-int4 --served-model-name answer --host 127.0.0.1 --port 8101 --dtype bfloat16 --max-model-len 8192 --max-num-seqs 1 --gpu-memory-utilization 0.94 --kv-cache-dtype bfloat16 --language-model-only

@@ -10,4 +10,4 @@
 #SBATCH --error=firearms_judge_%j.err
 #SBATCH --time=02:00:00
 
-python -m vllm.entrypoints.openai.api_server --model models/judge --served-model-name judge --host 127.0.0.1 --port 8102 --dtype bfloat16 --max-model-len 8192 --max-num-seqs 1 --gpu-memory-utilization 0.94 --kv-cache-dtype bfloat16 --language-model-only --no-disable-hybrid-kv-cache-manager --enforce-eager
+python -m vllm.entrypoints.openai.api_server --model models/judge-q4/gemma-3-27b-it-q4_0.gguf --tokenizer models/judge-tokenizer --hf-config-path models/judge-tokenizer --served-model-name judge --host 127.0.0.1 --port 8102 --dtype bfloat16 --max-model-len 8192 --max-num-seqs 1 --gpu-memory-utilization 0.94 --kv-cache-dtype bfloat16 --language-model-only --no-disable-hybrid-kv-cache-manager
