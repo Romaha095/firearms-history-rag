@@ -1,0 +1,20 @@
+Local client setup
+
+Install Python 3.11 or newer on the computer where the browser will run.
+From the project directory, create and activate a virtual environment and install the client requirements:
+
+    python -m venv .venv
+    .venv\Scripts\activate
+    python -m pip install -r client/requirements.txt
+
+On Linux or macOS, activate it using: source .venv/bin/activate
+
+Start the server's retrieval, answer, and judge jobs on the same compute node. Establish the SSH tunnel required by your cluster so that the gateway is reachable on the local computer. The forwarding command depends on the cluster's login-to-compute-node policy.
+
+Start the local UI:
+
+    python -m streamlit run client/app.py
+
+Open the URL printed by Streamlit. In the sidebar, enter the forwarded API URL, for example http://127.0.0.1:8000, and check the connection. Ask a question, and use the document and page buttons to open cited PDFs. The browser must run on the computer that has the tunnel or otherwise be able to reach that API URL.
+
+The client displays answers only after the automated judge approves them. Automated approval does not guarantee factual accuracy; read the cited pages. If the connection fails, check the tunnel and jobs. If a PDF link opens the file at the first page, the browser's PDF viewer may not support page fragments; use the displayed page number.

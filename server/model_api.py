@@ -11,13 +11,15 @@ from typing import Literal
 
 import httpx
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
 if __package__:
-    from . import answer_generation, judge, ontology, search
+    from . import answer_generation, documents, judge, ontology, search
 else:
     import answer_generation
+    import documents
     import judge
     import ontology
     import search
@@ -318,3 +320,24 @@ async def ask(request: DraftAnswerRequest):
         if all(verdicts) and await judge_answer(request.question, draft["claims"], review_evidence):
             return {"status": "judge_approved", "judge_checked": True, "judge_model": "Gemma 3 27B QAT Q4_0", "claims": draft["claims"], "evidence": draft["evidence"], "index": draft["index"], "chunk_sha256": draft["chunk_sha256"], "revision_count": attempt}
     return {"status": "judge_rejected", "reason": "The answer failed evidence or consistency checking after revision", "claims": [], "evidence": [], "judge_checked": True, "index": draft["index"], "revision_count": 1}
+
+
+@app.get("/documents")
+async def list_corpus():
+    try:
+        return {"documents": await run_in_threadpool(documents.list_documents)}
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        raise HTTPException(status_code=503, detail="Corpus manifest is unavailable or invalid") from error
+
+
+@app.get("/documents/{document_id}/pdf")
+async def document_pdf(document_id: str):
+    try:
+        path = await run_in_threadpool(documents.pdf_path, document_id)
+    except LookupError as error:
+        raise HTTPException(status_code=404, detail="Unknown document") from error
+    except FileNotFoundError as error:
+        raise HTTPException(status_code=404, detail="Registered PDF is unavailable") from error
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        raise HTTPException(status_code=503, detail="Corpus manifest is unavailable or invalid") from error
+    return FileResponse(path, media_type="application/pdf", filename=document_id + ".pdf", content_disposition_type="inline")
