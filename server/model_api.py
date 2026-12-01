@@ -1,4 +1,6 @@
 from contextlib import asynccontextmanager
+import asyncio
+import json
 import os
 import math
 import sqlite3
@@ -13,8 +15,9 @@ from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
 if __package__:
-    from . import ontology, search
+    from . import answer_generation, ontology, search
 else:
+    import answer_generation
     import ontology
     import search
 
@@ -24,6 +27,7 @@ ANSWER_URL = os.environ.get("RAG_ANSWER_URL", "http://127.0.0.1:8101")
 JUDGE_URL = os.environ.get("RAG_JUDGE_URL", "http://127.0.0.1:8102")
 REQUEST_TIMEOUT = float(os.environ.get("RAG_REQUEST_TIMEOUT", "300"))
 MODEL_LOCK = Lock()
+ANSWER_LOCK = asyncio.Lock()
 INDEX_DIR = Path(os.environ.get("RAG_INDEX_DIR", Path(__file__).resolve().parent / "artifacts/indexes"))
 INDEX_PATH = os.environ.get("RAG_INDEX_PATH")
 ONTOLOGY_PATH = Path(os.environ.get("RAG_ONTOLOGY_PATH", Path(__file__).resolve().parents[1] / "weapons.owx"))
@@ -51,6 +55,12 @@ class SearchRequest(BaseModel):
     ontology: bool = True
     rerank: bool = True
     rerank_candidates: int = Field(default=20, ge=1, le=100)
+
+
+class DraftAnswerRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=4000)
+    document_ids: list[str] | None = Field(default=None, max_length=100)
+    ontology: bool = True
 
 
 class RerankRequest(BaseModel):
@@ -219,3 +229,32 @@ async def search_documents(request: SearchRequest):
         raise HTTPException(status_code=503, detail=str(error)) from error
     except (sqlite3.Error, ValueError, KeyError) as error:
         raise HTTPException(status_code=500, detail="Search index is invalid or unreadable") from error
+
+
+@app.post("/drafts/answer")
+async def draft_answer(request: DraftAnswerRequest):
+    if not request.question.strip():
+        raise HTTPException(status_code=422, detail="Question must not be blank")
+    retrieval = await search_documents(SearchRequest(query=request.question, limit=5, document_ids=request.document_ids, ontology=request.ontology))
+    if not retrieval["results"]:
+        return {"status": "insufficient_evidence", "verified": False, "claims": [], "evidence": [], "index": retrieval["index"]}
+    try:
+        evidence = await run_in_threadpool(answer_generation.prepare_evidence, retrieval["results"])
+        evidence, messages = await run_in_threadpool(answer_generation.fit_context, request.question, evidence, MODEL_ROOT / "answer-int4" / "tokenizer.json")
+    except (OSError, ValueError, KeyError, TypeError, RuntimeError) as error:
+        raise HTTPException(status_code=500, detail="Unable to prepare verified PDF page references and context") from error
+    async with ANSWER_LOCK:
+        for attempt in range(2):
+            current_messages = messages if attempt == 0 else [{"role": "system", "content": messages[0]["content"] + " Your previous response was invalid. Return valid JSON with only allowed citation IDs."}, messages[1]]
+            response = await chat(ChatRequest(model="answer", messages=current_messages, max_tokens=1024, temperature=0))
+            try:
+                choice = response["choices"][0]
+                if choice.get("finish_reason") == "length":
+                    raise ValueError("Answer was truncated")
+                claims = answer_generation.parse_answer(choice["message"]["content"], evidence)
+                break
+            except (KeyError, IndexError, TypeError, ValueError, json.JSONDecodeError) as error:
+                if attempt == 1:
+                    raise HTTPException(status_code=502, detail="Answer model returned invalid citations or malformed output") from error
+        cited = {citation for claim in claims for citation in claim["citations"]}
+        return {"status": "unverified_draft" if claims else "insufficient_evidence", "verified": False, "claims": claims, "evidence": [item for item in evidence if item["id"] in cited], "index": retrieval["index"], "chunk_sha256": retrieval["chunk_sha256"]}
