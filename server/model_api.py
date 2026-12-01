@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 import os
 import math
 import sqlite3
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from threading import Lock
 from typing import Literal
@@ -12,8 +13,9 @@ from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
 if __package__:
-    from . import search
+    from . import ontology, search
 else:
+    import ontology
     import search
 
 
@@ -24,6 +26,7 @@ REQUEST_TIMEOUT = float(os.environ.get("RAG_REQUEST_TIMEOUT", "300"))
 MODEL_LOCK = Lock()
 INDEX_DIR = Path(os.environ.get("RAG_INDEX_DIR", Path(__file__).resolve().parent / "artifacts/indexes"))
 INDEX_PATH = os.environ.get("RAG_INDEX_PATH")
+ONTOLOGY_PATH = Path(os.environ.get("RAG_ONTOLOGY_PATH", Path(__file__).resolve().parents[1] / "weapons.owx"))
 
 
 class ChatRequest(BaseModel):
@@ -45,6 +48,7 @@ class SearchRequest(BaseModel):
     limit: int = Field(default=10, ge=1, le=100)
     candidates: int = Field(default=50, ge=1, le=200)
     document_ids: list[str] | None = Field(default=None, max_length=100)
+    ontology: bool = True
     rerank: bool = True
     rerank_candidates: int = Field(default=20, ge=1, le=100)
 
@@ -148,6 +152,10 @@ async def rerank(request: RerankRequest):
     return {"model": "Qwen3-Reranker-4B", "results": ranking}
 
 
+class OntologyError(Exception):
+    pass
+
+
 class RerankingError(Exception):
     pass
 
@@ -156,7 +164,15 @@ def perform_search(request):
     index = search.select_index(INDEX_PATH, INDEX_DIR)
     vector = compute_embeddings([request.query], "query")[0]
     count = request.rerank_candidates if request.rerank else request.limit
-    result = search.search(index, request.query, vector, count, request.candidates, request.mode, request.document_ids)
+    expansion = None
+    if request.ontology and request.mode == "hybrid":
+        try:
+            expansion = ontology.expand(ONTOLOGY_PATH, request.query)
+        except (OSError, ValueError, ET.ParseError) as error:
+            raise OntologyError("Ontology is unavailable or invalid") from error
+    terms = [item["term"] for item in expansion["expansions"]] if expansion else []
+    result = search.search(index, request.query, vector, count, request.candidates, request.mode, request.document_ids, terms, expansion["anchors"] if expansion else [], expansion["aliases"] if expansion else [])
+    result["ontology"] = expansion
     result["reranked"] = request.rerank
     if not request.rerank:
         return result
@@ -195,6 +211,8 @@ async def search_documents(request: SearchRequest):
         raise HTTPException(status_code=503, detail="Reranker model is unavailable")
     try:
         return await run_in_threadpool(perform_search, request)
+    except OntologyError as error:
+        raise HTTPException(status_code=503, detail=str(error)) from error
     except RerankingError as error:
         raise HTTPException(status_code=503, detail=str(error)) from error
     except FileNotFoundError as error:

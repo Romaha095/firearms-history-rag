@@ -24,7 +24,7 @@ def select_index(index_path, index_dir):
     return paths[-1].resolve()
 
 
-def search(index_path, query, query_vector, limit=10, candidates=50, mode="hybrid", document_ids=None):
+def search(index_path, query, query_vector, limit=10, candidates=50, mode="hybrid", document_ids=None, ontology_terms=None, ontology_anchors=None, ontology_aliases=None):
     vector = np.asarray(query_vector, dtype=np.float32)
     if vector.shape != (DIMENSIONS,) or not np.isfinite(vector).all() or not 0.99 <= float(np.linalg.norm(vector)) <= 1.01:
         raise ValueError("Invalid query embedding")
@@ -61,6 +61,39 @@ def search(index_path, query, query_vector, limit=10, candidates=50, mode="hybri
             lexical_sql += " ORDER BY bm25(chunks_fts), chunks.chunk_id LIMIT ?"
             lexical_params.append(candidates)
             lexical = db.execute(lexical_sql, lexical_params).fetchall()
+        expanded = []
+        phrases = []
+        for term in ontology_terms or []:
+            words = re.findall(r"[^\W_]+", term, flags=re.UNICODE)
+            if words:
+                phrases.append('"' + " ".join(words) + '"')
+        anchor_phrases = []
+        for anchor in ontology_anchors or []:
+            words = re.findall(r"[^\W_]+", anchor, flags=re.UNICODE)
+            if words:
+                anchor_phrases.append('"' + " ".join(words) + '"')
+        alias_phrases = []
+        for alias in ontology_aliases or []:
+            words = re.findall(r"[^\W_]+", alias, flags=re.UNICODE)
+            if words:
+                alias_phrases.append('"' + " ".join(words) + '"')
+        expression_parts = []
+        if phrases:
+            related = "(" + " OR ".join(phrases) + ")"
+            if anchor_phrases:
+                related = "(" + related + " AND (" + " OR ".join(anchor_phrases) + "))"
+            expression_parts.append(related)
+        if alias_phrases:
+            expression_parts.append("(" + " OR ".join(alias_phrases) + ")")
+        if mode == "hybrid" and expression_parts:
+            expanded_sql = "SELECT chunks.id, chunks.chunk_id, bm25(chunks_fts) FROM chunks_fts JOIN chunks ON chunks.id = chunks_fts.rowid WHERE chunks_fts MATCH ?"
+            expanded_params = [" OR ".join(expression_parts)]
+            if document_ids:
+                expanded_sql += " AND chunks.document_id IN (" + ",".join("?" for _ in document_ids) + ")"
+                expanded_params.extend(document_ids)
+            expanded_sql += " ORDER BY bm25(chunks_fts), chunks.chunk_id LIMIT ?"
+            expanded_params.append(candidates)
+            expanded = db.execute(expanded_sql, expanded_params).fetchall()
         found = {}
         for rank, (score, chunk_id, row_id) in enumerate(dense, 1):
             found[row_id] = {"chunk_id": chunk_id, "dense_rank": rank, "dense_score": score, "bm25_rank": None, "bm25_score": None, "score": 1 / (60 + rank) if mode == "hybrid" else score}
@@ -68,6 +101,11 @@ def search(index_path, query, query_vector, limit=10, candidates=50, mode="hybri
             item = found.setdefault(row_id, {"chunk_id": chunk_id, "dense_rank": None, "dense_score": None, "bm25_rank": None, "bm25_score": None, "score": 0.0})
             item.update(bm25_rank=rank, bm25_score=score)
             item["score"] += 1 / (60 + rank)
+        for rank, (row_id, chunk_id, score) in enumerate(expanded, 1):
+            item = found.setdefault(row_id, {"chunk_id": chunk_id, "dense_rank": None, "dense_score": None, "bm25_rank": None, "bm25_score": None, "score": 0.0})
+            item["ontology_rank"] = rank
+            item["ontology_bm25_score"] = score
+            item["score"] += 0.8 / (60 + rank)
         ordered = sorted(found.items(), key=lambda pair: (-pair[1]["score"], pair[1]["chunk_id"]))[:limit]
         results = []
         for row_id, scores in ordered:
