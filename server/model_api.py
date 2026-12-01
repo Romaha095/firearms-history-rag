@@ -45,6 +45,7 @@ class ChatRequest(BaseModel):
     max_tokens: int = Field(default=256, ge=1, le=4096)
     temperature: float = Field(default=0.0, ge=0.0, le=2.0)
     enable_thinking: bool = False
+    structured_answer: bool = False
 
 
 class EmbeddingRequest(BaseModel):
@@ -126,9 +127,11 @@ async def health():
 @app.post("/models/chat")
 async def chat(request: ChatRequest):
     base_url = ANSWER_URL if request.model == "answer" else JUDGE_URL
-    payload = request.model_dump(exclude={"enable_thinking"})
+    payload = request.model_dump(exclude={"enable_thinking", "structured_answer"})
     if request.model == "answer":
         payload["chat_template_kwargs"] = {"enable_thinking": request.enable_thinking}
+        if request.structured_answer:
+            payload["response_format"] = {"type": "json_schema", "json_schema": {"name": "grounded_answer", "schema": answer_generation.ANSWER_SCHEMA}}
     try:
         async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT, trust_env=False) as client:
             response = await client.post(base_url + "/v1/chat/completions", json=payload)
@@ -255,7 +258,7 @@ async def create_draft(request: DraftAnswerRequest, revise=False):
         for attempt in range(2):
             retry_instruction = " Your previous answer was invalid (" + str(failure_reason) + "). Return one compact JSON object, at most six short claims, and cite only these IDs: " + ", ".join(item["id"] for item in evidence) + "."
             current_messages = messages if attempt == 0 else [{"role": "system", "content": messages[0]["content"] + retry_instruction}, messages[1]]
-            response = await chat(ChatRequest(model="answer", messages=current_messages, max_tokens=2048, temperature=0))
+            response = await chat(ChatRequest(model="answer", messages=current_messages, max_tokens=2048, temperature=0, structured_answer=True))
             try:
                 choice = response["choices"][0]
                 if choice.get("finish_reason") == "length":
