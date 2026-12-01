@@ -1,6 +1,7 @@
 from contextlib import asynccontextmanager
 import asyncio
 import json
+import logging
 import os
 import math
 import sqlite3
@@ -29,6 +30,7 @@ MODEL_ROOT = Path(os.environ.get("RAG_MODELS_DIR", Path(__file__).resolve().pare
 ANSWER_URL = os.environ.get("RAG_ANSWER_URL", "http://127.0.0.1:8101")
 JUDGE_URL = os.environ.get("RAG_JUDGE_URL", "http://127.0.0.1:8102")
 REQUEST_TIMEOUT = float(os.environ.get("RAG_REQUEST_TIMEOUT", "300"))
+LOGGER = logging.getLogger(__name__)
 MODEL_LOCK = Lock()
 ANSWER_LOCK = asyncio.Lock()
 JUDGE_LOCK = asyncio.Lock()
@@ -249,18 +251,27 @@ async def create_draft(request: DraftAnswerRequest, revise=False):
     if revise:
         messages[0]["content"] += " A previous draft failed evidence or consistency checks. Omit unsupported details. If sources disagree, explicitly attribute each version to its source and acknowledge the disagreement without choosing a winner."
     async with ANSWER_LOCK:
+        failure_reason = None
         for attempt in range(2):
-            current_messages = messages if attempt == 0 else [{"role": "system", "content": messages[0]["content"] + " Your previous response was invalid. Return valid JSON with only allowed citation IDs."}, messages[1]]
-            response = await chat(ChatRequest(model="answer", messages=current_messages, max_tokens=1024, temperature=0))
+            retry_instruction = " Your previous answer was invalid (" + str(failure_reason) + "). Return one compact JSON object, at most six short claims, and cite only these IDs: " + ", ".join(item["id"] for item in evidence) + "."
+            current_messages = messages if attempt == 0 else [{"role": "system", "content": messages[0]["content"] + retry_instruction}, messages[1]]
+            response = await chat(ChatRequest(model="answer", messages=current_messages, max_tokens=2048, temperature=0))
             try:
                 choice = response["choices"][0]
                 if choice.get("finish_reason") == "length":
-                    raise ValueError("Answer was truncated")
+                    raise ValueError("answer exceeded the output token limit")
                 claims = answer_generation.parse_answer(choice["message"]["content"], evidence)
                 break
-            except (KeyError, IndexError, TypeError, ValueError, json.JSONDecodeError) as error:
+            except (KeyError, IndexError, TypeError, ValueError) as error:
+                if isinstance(error, json.JSONDecodeError):
+                    failure_reason = "malformed JSON"
+                elif isinstance(error, ValueError):
+                    failure_reason = str(error)
+                else:
+                    failure_reason = "invalid model response"
+                LOGGER.warning("Answer generation attempt %d failed: %s", attempt + 1, failure_reason)
                 if attempt == 1:
-                    raise HTTPException(status_code=502, detail="Answer model returned invalid citations or malformed output") from error
+                    raise HTTPException(status_code=502, detail=f"Answer model output failed validation: {failure_reason}") from error
         cited = {citation for claim in claims for citation in claim["citations"]}
         return {"status": "unverified_draft" if claims else "insufficient_evidence", "reason": None if claims else "model_abstained", "verified": False, "claims": claims, "evidence": [item for item in evidence if not claims or item["id"] in cited], "index": retrieval["index"], "chunk_sha256": retrieval["chunk_sha256"], "_review_evidence": evidence}
 
