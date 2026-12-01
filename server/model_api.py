@@ -1,5 +1,6 @@
 from contextlib import asynccontextmanager
 import os
+import math
 import sqlite3
 from pathlib import Path
 from threading import Lock
@@ -44,6 +45,8 @@ class SearchRequest(BaseModel):
     limit: int = Field(default=10, ge=1, le=100)
     candidates: int = Field(default=50, ge=1, le=200)
     document_ids: list[str] | None = Field(default=None, max_length=100)
+    rerank: bool = True
+    rerank_candidates: int = Field(default=20, ge=1, le=100)
 
 
 class RerankRequest(BaseModel):
@@ -145,10 +148,35 @@ async def rerank(request: RerankRequest):
     return {"model": "Qwen3-Reranker-4B", "results": ranking}
 
 
+class RerankingError(Exception):
+    pass
+
+
 def perform_search(request):
     index = search.select_index(INDEX_PATH, INDEX_DIR)
     vector = compute_embeddings([request.query], "query")[0]
-    return search.search(index, request.query, vector, request.limit, request.candidates, request.mode, request.document_ids)
+    count = request.rerank_candidates if request.rerank else request.limit
+    result = search.search(index, request.query, vector, count, request.candidates, request.mode, request.document_ids)
+    result["reranked"] = request.rerank
+    if not request.rerank:
+        return result
+    results = result["results"]
+    for rank, item in enumerate(results, 1):
+        item["retrieval_rank"] = rank
+    if results:
+        try:
+            scores = compute_ranking(request.query, [item["chunk"]["text"] for item in results])
+        except Exception as error:
+            raise RerankingError("Reranker failed") from error
+        if len(scores) != len(results) or any(not math.isfinite(score) for score in scores):
+            raise RerankingError("Invalid reranker scores")
+        for item, score in zip(results, scores):
+            item["rerank_score"] = score
+        results.sort(key=lambda item: (-item["rerank_score"], item["retrieval_rank"]))
+    result["reranker_model"] = "Qwen3-Reranker-4B"
+    result["rerank_candidates"] = len(results)
+    result["results"] = results[:request.limit]
+    return result
 
 
 @app.post("/search")
@@ -157,12 +185,18 @@ async def search_documents(request: SearchRequest):
         raise HTTPException(status_code=422, detail="Query must not be blank")
     if request.limit > request.candidates:
         raise HTTPException(status_code=422, detail="limit must not exceed candidates")
+    if request.rerank and not request.limit <= request.rerank_candidates <= request.candidates:
+        raise HTTPException(status_code=422, detail="Require limit <= rerank_candidates <= candidates")
     if request.document_ids is not None and (not request.document_ids or any(not item.strip() for item in request.document_ids)):
         raise HTTPException(status_code=422, detail="document_ids must contain nonempty IDs")
     if getattr(app.state, "embedding", None) is None:
         raise HTTPException(status_code=503, detail="Embedding model is unavailable")
+    if request.rerank and getattr(app.state, "reranker", None) is None:
+        raise HTTPException(status_code=503, detail="Reranker model is unavailable")
     try:
         return await run_in_threadpool(perform_search, request)
+    except RerankingError as error:
+        raise HTTPException(status_code=503, detail=str(error)) from error
     except FileNotFoundError as error:
         raise HTTPException(status_code=503, detail=str(error)) from error
     except (sqlite3.Error, ValueError, KeyError) as error:
