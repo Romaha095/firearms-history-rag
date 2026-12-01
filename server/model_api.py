@@ -237,7 +237,7 @@ async def draft_answer(request: DraftAnswerRequest):
         raise HTTPException(status_code=422, detail="Question must not be blank")
     retrieval = await search_documents(SearchRequest(query=request.question, limit=5, document_ids=request.document_ids, ontology=request.ontology))
     if not retrieval["results"]:
-        return {"status": "insufficient_evidence", "verified": False, "claims": [], "evidence": [], "index": retrieval["index"]}
+        return {"status": "insufficient_evidence", "reason": "no_search_results", "verified": False, "claims": [], "evidence": [], "index": retrieval["index"]}
     try:
         evidence = await run_in_threadpool(answer_generation.prepare_evidence, retrieval["results"])
         evidence, messages = await run_in_threadpool(answer_generation.fit_context, request.question, evidence, MODEL_ROOT / "answer-int4" / "tokenizer.json")
@@ -257,4 +257,4 @@ async def draft_answer(request: DraftAnswerRequest):
                 if attempt == 1:
                     raise HTTPException(status_code=502, detail="Answer model returned invalid citations or malformed output") from error
         cited = {citation for claim in claims for citation in claim["citations"]}
-        return {"status": "unverified_draft" if claims else "insufficient_evidence", "verified": False, "claims": claims, "evidence": [item for item in evidence if item["id"] in cited], "index": retrieval["index"], "chunk_sha256": retrieval["chunk_sha256"]}
+        return {"status": "unverified_draft" if claims else "insufficient_evidence", "reason": None if claims else "model_abstained", "verified": False, "claims": claims, "evidence": [item for item in evidence if not claims or item["id"] in cited], "index": retrieval["index"], "chunk_sha256": retrieval["chunk_sha256"]}
