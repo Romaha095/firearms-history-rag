@@ -1,0 +1,1740 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" xml:base="https://example.org/ontologies/weapons" ontologyIRI="https://example.org/ontologies/weapons">
+    <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#" />
+    <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#" />
+    <Prefix name="xml" IRI="http://www.w3.org/XML/1998/namespace" />
+    <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#" />
+    <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#" />
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="owl:versionInfo" />
+        <Literal>1.1 - 2026-11-11 - sourced historical firearm examples</Literal>
+    </Annotation>
+    <Declaration>
+        <Class IRI="#ActionType" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#AmmunitionType" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ArrowType" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#AustrianManufacturerModel" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#AutomaticFirearmModel" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#AxeModel" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#BoltType" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#BowModel" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#CartridgeType" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Country" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#CrossbowModel" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#CzechManufacturerModel" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#DaggerModel" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#FirearmModel" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#FiringMode" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#HandgunModel" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#HistoricalModel" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#LongGunModel" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#MaceModel" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#MachineGunModel" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Manufacturer" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#MeleeWeaponModel" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ModernModel" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#NineMillimeterFirearmModel" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#NonFirearmProjectileWeaponModel" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#PistolModel" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#RevolverModel" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#RifleModel" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#SemiautomaticFirearmModel" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ShotgunModel" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#SpearModel" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#SubmachineGunModel" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#SwordModel" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#TwentiethCenturyModel" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#TwentyFirstCenturyModel" />
+    </Declaration>
+    <Declaration>
+        <Class IRI="#WeaponModel" />
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasActionType" />
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasBasedManufacturer" />
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasManufacturerCountry" />
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#manufacturedBy" />
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#manufacturerBasedIn" />
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#manufactures" />
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#similarTo" />
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#supportsFiringMode" />
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#usedInModel" />
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#usesAmmunition" />
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#barrelLengthMm" />
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#caliberDesignation" />
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#introductionYear" />
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#isIllustrative" />
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#standardMagazineCapacity" />
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#weightWithEmptyMagazineG" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Austria" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Automatic" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Beretta" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Beretta_92FS" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#CZ_75_B" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#CZ_P10_C" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Cartridge_9x19" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#CeskaZbrojovka" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Czechia" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Demo_Arrow" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Demo_BattleAxe" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Demo_Bolt" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Demo_Cartridge_Rifle" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Demo_Cartridge_Shotgun" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Demo_Dagger" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Demo_GasOperated" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Demo_LongSword" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Demo_Longbow" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Demo_Mace" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Bren_Mk_I" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Demo_ManualAction" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Winchester_Model_1897" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Demo_ModernCrossbow" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Colt_Model_1851_Navy" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#StG_44" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Demo_Spear" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#STEN_Mk_II" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#GLOCK" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#GLOCK_17" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#GLOCK_19" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Italy" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ManualReload" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Semiautomatic" />
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ShortRecoil" />
+    </Declaration>
+    <EquivalentClasses>
+        <Class IRI="#AustrianManufacturerModel" />
+        <ObjectIntersectionOf>
+            <Class IRI="#WeaponModel" />
+            <ObjectHasValue>
+                <ObjectProperty IRI="#hasManufacturerCountry" />
+                <NamedIndividual IRI="#Austria" />
+            </ObjectHasValue>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#AutomaticFirearmModel" />
+        <ObjectIntersectionOf>
+            <Class IRI="#FirearmModel" />
+            <ObjectHasValue>
+                <ObjectProperty IRI="#supportsFiringMode" />
+                <NamedIndividual IRI="#Automatic" />
+            </ObjectHasValue>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#CzechManufacturerModel" />
+        <ObjectIntersectionOf>
+            <Class IRI="#WeaponModel" />
+            <ObjectHasValue>
+                <ObjectProperty IRI="#hasManufacturerCountry" />
+                <NamedIndividual IRI="#Czechia" />
+            </ObjectHasValue>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#HistoricalModel" />
+        <ObjectIntersectionOf>
+            <Class IRI="#WeaponModel" />
+            <DataSomeValuesFrom>
+                <DataProperty IRI="#introductionYear" />
+                <DatatypeRestriction>
+                    <Datatype abbreviatedIRI="xsd:integer" />
+                    <FacetRestriction facet="http://www.w3.org/2001/XMLSchema#maxInclusive">
+                        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1899</Literal>
+                    </FacetRestriction>
+                </DatatypeRestriction>
+            </DataSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#ModernModel" />
+        <ObjectIntersectionOf>
+            <Class IRI="#WeaponModel" />
+            <DataSomeValuesFrom>
+                <DataProperty IRI="#introductionYear" />
+                <DatatypeRestriction>
+                    <Datatype abbreviatedIRI="xsd:integer" />
+                    <FacetRestriction facet="http://www.w3.org/2001/XMLSchema#minInclusive">
+                        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1900</Literal>
+                    </FacetRestriction>
+                </DatatypeRestriction>
+            </DataSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#NineMillimeterFirearmModel" />
+        <ObjectIntersectionOf>
+            <Class IRI="#FirearmModel" />
+            <ObjectHasValue>
+                <ObjectProperty IRI="#usesAmmunition" />
+                <NamedIndividual IRI="#Cartridge_9x19" />
+            </ObjectHasValue>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#SemiautomaticFirearmModel" />
+        <ObjectIntersectionOf>
+            <Class IRI="#FirearmModel" />
+            <ObjectHasValue>
+                <ObjectProperty IRI="#supportsFiringMode" />
+                <NamedIndividual IRI="#Semiautomatic" />
+            </ObjectHasValue>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#TwentiethCenturyModel" />
+        <ObjectIntersectionOf>
+            <Class IRI="#WeaponModel" />
+            <DataSomeValuesFrom>
+                <DataProperty IRI="#introductionYear" />
+                <DatatypeRestriction>
+                    <Datatype abbreviatedIRI="xsd:integer" />
+                    <FacetRestriction facet="http://www.w3.org/2001/XMLSchema#minInclusive">
+                        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1901</Literal>
+                    </FacetRestriction>
+                    <FacetRestriction facet="http://www.w3.org/2001/XMLSchema#maxInclusive">
+                        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">2000</Literal>
+                    </FacetRestriction>
+                </DatatypeRestriction>
+            </DataSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#TwentyFirstCenturyModel" />
+        <ObjectIntersectionOf>
+            <Class IRI="#WeaponModel" />
+            <DataSomeValuesFrom>
+                <DataProperty IRI="#introductionYear" />
+                <DatatypeRestriction>
+                    <Datatype abbreviatedIRI="xsd:integer" />
+                    <FacetRestriction facet="http://www.w3.org/2001/XMLSchema#minInclusive">
+                        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">2001</Literal>
+                    </FacetRestriction>
+                    <FacetRestriction facet="http://www.w3.org/2001/XMLSchema#maxInclusive">
+                        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">2100</Literal>
+                    </FacetRestriction>
+                </DatatypeRestriction>
+            </DataSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <SubClassOf>
+        <Class IRI="#ArrowType" />
+        <Class IRI="#AmmunitionType" />
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#AustrianManufacturerModel" />
+        <Class IRI="#WeaponModel" />
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#AutomaticFirearmModel" />
+        <Class IRI="#FirearmModel" />
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#AxeModel" />
+        <Class IRI="#MeleeWeaponModel" />
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#BoltType" />
+        <Class IRI="#AmmunitionType" />
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#BowModel" />
+        <Class IRI="#NonFirearmProjectileWeaponModel" />
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#BowModel" />
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="#usesAmmunition" />
+            <Class IRI="#ArrowType" />
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#BowModel" />
+        <ObjectAllValuesFrom>
+            <ObjectProperty IRI="#usesAmmunition" />
+            <Class IRI="#ArrowType" />
+        </ObjectAllValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CartridgeType" />
+        <Class IRI="#AmmunitionType" />
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CrossbowModel" />
+        <Class IRI="#NonFirearmProjectileWeaponModel" />
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CrossbowModel" />
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="#usesAmmunition" />
+            <Class IRI="#BoltType" />
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CrossbowModel" />
+        <ObjectAllValuesFrom>
+            <ObjectProperty IRI="#usesAmmunition" />
+            <Class IRI="#BoltType" />
+        </ObjectAllValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CzechManufacturerModel" />
+        <Class IRI="#WeaponModel" />
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#DaggerModel" />
+        <Class IRI="#MeleeWeaponModel" />
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#FirearmModel" />
+        <Class IRI="#WeaponModel" />
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#FirearmModel" />
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="#supportsFiringMode" />
+            <Class IRI="#FiringMode" />
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#FirearmModel" />
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="#usesAmmunition" />
+            <Class IRI="#CartridgeType" />
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#FirearmModel" />
+        <ObjectAllValuesFrom>
+            <ObjectProperty IRI="#usesAmmunition" />
+            <Class IRI="#CartridgeType" />
+        </ObjectAllValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#HandgunModel" />
+        <Class IRI="#FirearmModel" />
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#HistoricalModel" />
+        <Class IRI="#WeaponModel" />
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#LongGunModel" />
+        <Class IRI="#FirearmModel" />
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#MaceModel" />
+        <Class IRI="#MeleeWeaponModel" />
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#MachineGunModel" />
+        <Class IRI="#FirearmModel" />
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#MachineGunModel" />
+        <ObjectHasValue>
+            <ObjectProperty IRI="#supportsFiringMode" />
+            <NamedIndividual IRI="#Automatic" />
+        </ObjectHasValue>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#MeleeWeaponModel" />
+        <Class IRI="#WeaponModel" />
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#MeleeWeaponModel" />
+        <ObjectMaxCardinality cardinality="0">
+            <ObjectProperty IRI="#usesAmmunition" />
+        </ObjectMaxCardinality>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#ModernModel" />
+        <Class IRI="#WeaponModel" />
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#NineMillimeterFirearmModel" />
+        <Class IRI="#FirearmModel" />
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#NonFirearmProjectileWeaponModel" />
+        <Class IRI="#WeaponModel" />
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#PistolModel" />
+        <Class IRI="#HandgunModel" />
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#RevolverModel" />
+        <Class IRI="#HandgunModel" />
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#RifleModel" />
+        <Class IRI="#LongGunModel" />
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#SemiautomaticFirearmModel" />
+        <Class IRI="#FirearmModel" />
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#ShotgunModel" />
+        <Class IRI="#LongGunModel" />
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#SpearModel" />
+        <Class IRI="#MeleeWeaponModel" />
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#SubmachineGunModel" />
+        <Class IRI="#FirearmModel" />
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#SubmachineGunModel" />
+        <ObjectHasValue>
+            <ObjectProperty IRI="#supportsFiringMode" />
+            <NamedIndividual IRI="#Automatic" />
+        </ObjectHasValue>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#SwordModel" />
+        <Class IRI="#MeleeWeaponModel" />
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#TwentiethCenturyModel" />
+        <Class IRI="#ModernModel" />
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#TwentyFirstCenturyModel" />
+        <Class IRI="#ModernModel" />
+    </SubClassOf>
+    <DisjointClasses>
+        <Class IRI="#ActionType" />
+        <Class IRI="#AmmunitionType" />
+        <Class IRI="#Country" />
+        <Class IRI="#FiringMode" />
+        <Class IRI="#Manufacturer" />
+        <Class IRI="#WeaponModel" />
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#ArrowType" />
+        <Class IRI="#BoltType" />
+        <Class IRI="#CartridgeType" />
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#AxeModel" />
+        <Class IRI="#DaggerModel" />
+        <Class IRI="#MaceModel" />
+        <Class IRI="#SpearModel" />
+        <Class IRI="#SwordModel" />
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#BowModel" />
+        <Class IRI="#CrossbowModel" />
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#FirearmModel" />
+        <Class IRI="#MeleeWeaponModel" />
+        <Class IRI="#NonFirearmProjectileWeaponModel" />
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#HandgunModel" />
+        <Class IRI="#LongGunModel" />
+        <Class IRI="#MachineGunModel" />
+        <Class IRI="#SubmachineGunModel" />
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#HistoricalModel" />
+        <Class IRI="#ModernModel" />
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#PistolModel" />
+        <Class IRI="#RevolverModel" />
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#RifleModel" />
+        <Class IRI="#ShotgunModel" />
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#TwentiethCenturyModel" />
+        <Class IRI="#TwentyFirstCenturyModel" />
+    </DisjointClasses>
+    <ClassAssertion>
+        <Class IRI="#Country" />
+        <NamedIndividual IRI="#Austria" />
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#FiringMode" />
+        <NamedIndividual IRI="#Automatic" />
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Manufacturer" />
+        <NamedIndividual IRI="#Beretta" />
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#PistolModel" />
+        <NamedIndividual IRI="#Beretta_92FS" />
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#PistolModel" />
+        <NamedIndividual IRI="#CZ_75_B" />
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#PistolModel" />
+        <NamedIndividual IRI="#CZ_P10_C" />
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#CartridgeType" />
+        <NamedIndividual IRI="#Cartridge_9x19" />
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Manufacturer" />
+        <NamedIndividual IRI="#CeskaZbrojovka" />
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Country" />
+        <NamedIndividual IRI="#Czechia" />
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#ArrowType" />
+        <NamedIndividual IRI="#Demo_Arrow" />
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#AxeModel" />
+        <NamedIndividual IRI="#Demo_BattleAxe" />
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#BoltType" />
+        <NamedIndividual IRI="#Demo_Bolt" />
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#CartridgeType" />
+        <NamedIndividual IRI="#Demo_Cartridge_Rifle" />
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#CartridgeType" />
+        <NamedIndividual IRI="#Demo_Cartridge_Shotgun" />
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#DaggerModel" />
+        <NamedIndividual IRI="#Demo_Dagger" />
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#ActionType" />
+        <NamedIndividual IRI="#Demo_GasOperated" />
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#SwordModel" />
+        <NamedIndividual IRI="#Demo_LongSword" />
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#BowModel" />
+        <NamedIndividual IRI="#Demo_Longbow" />
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#MaceModel" />
+        <NamedIndividual IRI="#Demo_Mace" />
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#ActionType" />
+        <NamedIndividual IRI="#Demo_ManualAction" />
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#CrossbowModel" />
+        <NamedIndividual IRI="#Demo_ModernCrossbow" />
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#SpearModel" />
+        <NamedIndividual IRI="#Demo_Spear" />
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Manufacturer" />
+        <NamedIndividual IRI="#GLOCK" />
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#PistolModel" />
+        <NamedIndividual IRI="#GLOCK_17" />
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#PistolModel" />
+        <NamedIndividual IRI="#GLOCK_19" />
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Country" />
+        <NamedIndividual IRI="#Italy" />
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#FiringMode" />
+        <NamedIndividual IRI="#ManualReload" />
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#FiringMode" />
+        <NamedIndividual IRI="#Semiautomatic" />
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#ActionType" />
+        <NamedIndividual IRI="#ShortRecoil" />
+    </ClassAssertion>
+    <DifferentIndividuals>
+        <NamedIndividual IRI="#Austria" />
+        <NamedIndividual IRI="#Automatic" />
+        <NamedIndividual IRI="#Beretta" />
+        <NamedIndividual IRI="#Beretta_92FS" />
+        <NamedIndividual IRI="#CZ_75_B" />
+        <NamedIndividual IRI="#CZ_P10_C" />
+        <NamedIndividual IRI="#Cartridge_9x19" />
+        <NamedIndividual IRI="#CeskaZbrojovka" />
+        <NamedIndividual IRI="#Czechia" />
+        <NamedIndividual IRI="#Demo_Arrow" />
+        <NamedIndividual IRI="#Demo_BattleAxe" />
+        <NamedIndividual IRI="#Demo_Bolt" />
+        <NamedIndividual IRI="#Demo_Cartridge_Rifle" />
+        <NamedIndividual IRI="#Demo_Cartridge_Shotgun" />
+        <NamedIndividual IRI="#Demo_Dagger" />
+        <NamedIndividual IRI="#Demo_GasOperated" />
+        <NamedIndividual IRI="#Demo_LongSword" />
+        <NamedIndividual IRI="#Demo_Longbow" />
+        <NamedIndividual IRI="#Demo_Mace" />
+        <NamedIndividual IRI="#Bren_Mk_I" />
+        <NamedIndividual IRI="#Demo_ManualAction" />
+        <NamedIndividual IRI="#Winchester_Model_1897" />
+        <NamedIndividual IRI="#Demo_ModernCrossbow" />
+        <NamedIndividual IRI="#Colt_Model_1851_Navy" />
+        <NamedIndividual IRI="#StG_44" />
+        <NamedIndividual IRI="#Demo_Spear" />
+        <NamedIndividual IRI="#STEN_Mk_II" />
+        <NamedIndividual IRI="#GLOCK" />
+        <NamedIndividual IRI="#GLOCK_17" />
+        <NamedIndividual IRI="#GLOCK_19" />
+        <NamedIndividual IRI="#Italy" />
+        <NamedIndividual IRI="#ManualReload" />
+        <NamedIndividual IRI="#Semiautomatic" />
+        <NamedIndividual IRI="#ShortRecoil" />
+    </DifferentIndividuals>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#manufacturerBasedIn" />
+        <NamedIndividual IRI="#Beretta" />
+        <NamedIndividual IRI="#Italy" />
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasActionType" />
+        <NamedIndividual IRI="#Beretta_92FS" />
+        <NamedIndividual IRI="#ShortRecoil" />
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#manufacturedBy" />
+        <NamedIndividual IRI="#Beretta_92FS" />
+        <NamedIndividual IRI="#Beretta" />
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#supportsFiringMode" />
+        <NamedIndividual IRI="#Beretta_92FS" />
+        <NamedIndividual IRI="#Semiautomatic" />
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#usesAmmunition" />
+        <NamedIndividual IRI="#Beretta_92FS" />
+        <NamedIndividual IRI="#Cartridge_9x19" />
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#manufacturedBy" />
+        <NamedIndividual IRI="#CZ_75_B" />
+        <NamedIndividual IRI="#CeskaZbrojovka" />
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#supportsFiringMode" />
+        <NamedIndividual IRI="#CZ_75_B" />
+        <NamedIndividual IRI="#Semiautomatic" />
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#usesAmmunition" />
+        <NamedIndividual IRI="#CZ_75_B" />
+        <NamedIndividual IRI="#Cartridge_9x19" />
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#manufacturedBy" />
+        <NamedIndividual IRI="#CZ_P10_C" />
+        <NamedIndividual IRI="#CeskaZbrojovka" />
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#supportsFiringMode" />
+        <NamedIndividual IRI="#CZ_P10_C" />
+        <NamedIndividual IRI="#Semiautomatic" />
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#usesAmmunition" />
+        <NamedIndividual IRI="#CZ_P10_C" />
+        <NamedIndividual IRI="#Cartridge_9x19" />
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#manufacturerBasedIn" />
+        <NamedIndividual IRI="#CeskaZbrojovka" />
+        <NamedIndividual IRI="#Czechia" />
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#usesAmmunition" />
+        <NamedIndividual IRI="#Demo_Longbow" />
+        <NamedIndividual IRI="#Demo_Arrow" />
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#usesAmmunition" />
+        <NamedIndividual IRI="#Demo_ModernCrossbow" />
+        <NamedIndividual IRI="#Demo_Bolt" />
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#manufacturerBasedIn" />
+        <NamedIndividual IRI="#GLOCK" />
+        <NamedIndividual IRI="#Austria" />
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#manufacturedBy" />
+        <NamedIndividual IRI="#GLOCK_17" />
+        <NamedIndividual IRI="#GLOCK" />
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#similarTo" />
+        <NamedIndividual IRI="#GLOCK_17" />
+        <NamedIndividual IRI="#GLOCK_19" />
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#supportsFiringMode" />
+        <NamedIndividual IRI="#GLOCK_17" />
+        <NamedIndividual IRI="#Semiautomatic" />
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#usesAmmunition" />
+        <NamedIndividual IRI="#GLOCK_17" />
+        <NamedIndividual IRI="#Cartridge_9x19" />
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#manufacturedBy" />
+        <NamedIndividual IRI="#GLOCK_19" />
+        <NamedIndividual IRI="#GLOCK" />
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#supportsFiringMode" />
+        <NamedIndividual IRI="#GLOCK_19" />
+        <NamedIndividual IRI="#Semiautomatic" />
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#usesAmmunition" />
+        <NamedIndividual IRI="#GLOCK_19" />
+        <NamedIndividual IRI="#Cartridge_9x19" />
+    </ObjectPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#barrelLengthMm" />
+        <NamedIndividual IRI="#Beretta_92FS" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">125</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#isIllustrative" />
+        <NamedIndividual IRI="#Beretta_92FS" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">false</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#standardMagazineCapacity" />
+        <NamedIndividual IRI="#Beretta_92FS" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">15</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#weightWithEmptyMagazineG" />
+        <NamedIndividual IRI="#Beretta_92FS" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">945</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#barrelLengthMm" />
+        <NamedIndividual IRI="#CZ_75_B" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">114</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#isIllustrative" />
+        <NamedIndividual IRI="#CZ_75_B" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">false</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#standardMagazineCapacity" />
+        <NamedIndividual IRI="#CZ_75_B" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">16</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#weightWithEmptyMagazineG" />
+        <NamedIndividual IRI="#CZ_75_B" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">1170</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#barrelLengthMm" />
+        <NamedIndividual IRI="#CZ_P10_C" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">102</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#isIllustrative" />
+        <NamedIndividual IRI="#CZ_P10_C" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">false</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#standardMagazineCapacity" />
+        <NamedIndividual IRI="#CZ_P10_C" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">15</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#weightWithEmptyMagazineG" />
+        <NamedIndividual IRI="#CZ_P10_C" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">740</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#caliberDesignation" />
+        <NamedIndividual IRI="#Cartridge_9x19" />
+        <Literal>9×19 mm (9 mm Luger)</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#introductionYear" />
+        <NamedIndividual IRI="#Demo_BattleAxe" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1200</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#isIllustrative" />
+        <NamedIndividual IRI="#Demo_BattleAxe" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#introductionYear" />
+        <NamedIndividual IRI="#Demo_Dagger" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1500</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#isIllustrative" />
+        <NamedIndividual IRI="#Demo_Dagger" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#introductionYear" />
+        <NamedIndividual IRI="#Demo_LongSword" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1400</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#isIllustrative" />
+        <NamedIndividual IRI="#Demo_LongSword" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#introductionYear" />
+        <NamedIndividual IRI="#Demo_Longbow" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1300</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#isIllustrative" />
+        <NamedIndividual IRI="#Demo_Longbow" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#introductionYear" />
+        <NamedIndividual IRI="#Demo_Mace" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1300</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#isIllustrative" />
+        <NamedIndividual IRI="#Demo_Mace" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#introductionYear" />
+        <NamedIndividual IRI="#Demo_ModernCrossbow" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">2010</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#isIllustrative" />
+        <NamedIndividual IRI="#Demo_ModernCrossbow" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#introductionYear" />
+        <NamedIndividual IRI="#Demo_Spear" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1100</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#isIllustrative" />
+        <NamedIndividual IRI="#Demo_Spear" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#barrelLengthMm" />
+        <NamedIndividual IRI="#GLOCK_17" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">114</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#isIllustrative" />
+        <NamedIndividual IRI="#GLOCK_17" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">false</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#standardMagazineCapacity" />
+        <NamedIndividual IRI="#GLOCK_17" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">17</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#weightWithEmptyMagazineG" />
+        <NamedIndividual IRI="#GLOCK_17" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">705</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#barrelLengthMm" />
+        <NamedIndividual IRI="#GLOCK_19" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">102</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#isIllustrative" />
+        <NamedIndividual IRI="#GLOCK_19" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">false</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#standardMagazineCapacity" />
+        <NamedIndividual IRI="#GLOCK_19" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">15</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#weightWithEmptyMagazineG" />
+        <NamedIndividual IRI="#GLOCK_19" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">670</Literal>
+    </DataPropertyAssertion>
+    <InverseObjectProperties>
+        <ObjectProperty IRI="#hasBasedManufacturer" />
+        <ObjectProperty IRI="#manufacturerBasedIn" />
+    </InverseObjectProperties>
+    <InverseObjectProperties>
+        <ObjectProperty IRI="#manufacturedBy" />
+        <ObjectProperty IRI="#manufactures" />
+    </InverseObjectProperties>
+    <InverseObjectProperties>
+        <ObjectProperty IRI="#usedInModel" />
+        <ObjectProperty IRI="#usesAmmunition" />
+    </InverseObjectProperties>
+    <SymmetricObjectProperty>
+        <ObjectProperty IRI="#similarTo" />
+    </SymmetricObjectProperty>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasActionType" />
+        <Class IRI="#FirearmModel" />
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasBasedManufacturer" />
+        <Class IRI="#Country" />
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasManufacturerCountry" />
+        <Class IRI="#WeaponModel" />
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#manufacturedBy" />
+        <Class IRI="#WeaponModel" />
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#manufacturerBasedIn" />
+        <Class IRI="#Manufacturer" />
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#manufactures" />
+        <Class IRI="#Manufacturer" />
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#similarTo" />
+        <Class IRI="#WeaponModel" />
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#supportsFiringMode" />
+        <Class IRI="#FirearmModel" />
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#usedInModel" />
+        <Class IRI="#AmmunitionType" />
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#usesAmmunition" />
+        <Class IRI="#WeaponModel" />
+    </ObjectPropertyDomain>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasActionType" />
+        <Class IRI="#ActionType" />
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasBasedManufacturer" />
+        <Class IRI="#Manufacturer" />
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasManufacturerCountry" />
+        <Class IRI="#Country" />
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#manufacturedBy" />
+        <Class IRI="#Manufacturer" />
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#manufacturerBasedIn" />
+        <Class IRI="#Country" />
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#manufactures" />
+        <Class IRI="#WeaponModel" />
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#similarTo" />
+        <Class IRI="#WeaponModel" />
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#supportsFiringMode" />
+        <Class IRI="#FiringMode" />
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#usedInModel" />
+        <Class IRI="#WeaponModel" />
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#usesAmmunition" />
+        <Class IRI="#AmmunitionType" />
+    </ObjectPropertyRange>
+    <SubObjectPropertyOf>
+        <ObjectPropertyChain>
+            <ObjectProperty IRI="#manufacturedBy" />
+            <ObjectProperty IRI="#manufacturerBasedIn" />
+        </ObjectPropertyChain>
+        <ObjectProperty IRI="#hasManufacturerCountry" />
+    </SubObjectPropertyOf>
+    <FunctionalDataProperty>
+        <DataProperty IRI="#barrelLengthMm" />
+    </FunctionalDataProperty>
+    <FunctionalDataProperty>
+        <DataProperty IRI="#caliberDesignation" />
+    </FunctionalDataProperty>
+    <FunctionalDataProperty>
+        <DataProperty IRI="#introductionYear" />
+    </FunctionalDataProperty>
+    <FunctionalDataProperty>
+        <DataProperty IRI="#isIllustrative" />
+    </FunctionalDataProperty>
+    <FunctionalDataProperty>
+        <DataProperty IRI="#standardMagazineCapacity" />
+    </FunctionalDataProperty>
+    <FunctionalDataProperty>
+        <DataProperty IRI="#weightWithEmptyMagazineG" />
+    </FunctionalDataProperty>
+    <DataPropertyDomain>
+        <DataProperty IRI="#barrelLengthMm" />
+        <Class IRI="#FirearmModel" />
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#caliberDesignation" />
+        <Class IRI="#CartridgeType" />
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#introductionYear" />
+        <Class IRI="#WeaponModel" />
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#isIllustrative" />
+        <Class IRI="#WeaponModel" />
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#standardMagazineCapacity" />
+        <Class IRI="#FirearmModel" />
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#weightWithEmptyMagazineG" />
+        <Class IRI="#FirearmModel" />
+    </DataPropertyDomain>
+    <DataPropertyRange>
+        <DataProperty IRI="#barrelLengthMm" />
+        <Datatype abbreviatedIRI="xsd:decimal" />
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#caliberDesignation" />
+        <Datatype abbreviatedIRI="xsd:string" />
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#introductionYear" />
+        <Datatype abbreviatedIRI="xsd:integer" />
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#isIllustrative" />
+        <Datatype abbreviatedIRI="xsd:boolean" />
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#standardMagazineCapacity" />
+        <Datatype abbreviatedIRI="xsd:nonNegativeInteger" />
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#weightWithEmptyMagazineG" />
+        <Datatype abbreviatedIRI="xsd:decimal" />
+    </DataPropertyRange>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+        <IRI>#Beretta_92FS</IRI>
+        <IRI>https://www.berettadefense.com/products/92fs-bdt/</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+        <IRI>#CZ_75_B</IRI>
+        <IRI>https://katalogy.czub.cz/cz-katalog-2024-en/32-33/</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+        <IRI>#CZ_P10_C</IRI>
+        <IRI>https://katalogy.czub.cz/cz-katalog-2023-en/files/assets/common/downloads/publication.pdf</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+        <IRI>#GLOCK_17</IRI>
+        <IRI>https://us.glock.com/en/products/law-enforcement/pistols/g17</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+        <IRI>#GLOCK_19</IRI>
+        <IRI>https://us.glock.com/en/products/law-enforcement/pistols/g19</IRI>
+    </AnnotationAssertion>
+    <Declaration>
+        <NamedIndividual IRI="#SingleAction" />
+    </Declaration>
+    <ClassAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://www.nps.gov/fosm/learn/historyculture/1851-colt-navy-revolver.htm</IRI>
+        </Annotation>
+        <Class IRI="#ActionType" />
+        <NamedIndividual IRI="#SingleAction" />
+    </ClassAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label" />
+        <IRI>#SingleAction</IRI>
+        <Literal>Single action</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+        <IRI>#SingleAction</IRI>
+        <IRI>https://www.nps.gov/fosm/learn/historyculture/1851-colt-navy-revolver.htm</IRI>
+    </AnnotationAssertion>
+    <Declaration>
+        <NamedIndividual IRI="#PumpAction" />
+    </Declaration>
+    <ClassAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://www.winchesterguns.com/news/historical-timeline/1860-1899.html</IRI>
+        </Annotation>
+        <Class IRI="#ActionType" />
+        <NamedIndividual IRI="#PumpAction" />
+    </ClassAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label" />
+        <IRI>#PumpAction</IRI>
+        <Literal>Pump action</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+        <IRI>#PumpAction</IRI>
+        <IRI>https://www.winchesterguns.com/news/historical-timeline/1860-1899.html</IRI>
+    </AnnotationAssertion>
+    <Declaration>
+        <NamedIndividual IRI="#GasOperated" />
+    </Declaration>
+    <ClassAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://www.awm.gov.au/collection/C236000</IRI>
+        </Annotation>
+        <Class IRI="#ActionType" />
+        <NamedIndividual IRI="#GasOperated" />
+    </ClassAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label" />
+        <IRI>#GasOperated</IRI>
+        <Literal>Gas operated</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+        <IRI>#GasOperated</IRI>
+        <IRI>https://www.awm.gov.au/collection/C236000</IRI>
+    </AnnotationAssertion>
+    <Declaration>
+        <NamedIndividual IRI="#Blowback" />
+    </Declaration>
+    <ClassAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://hbsa-uk.org/knowledge-and-research/hbsa-dvd-index-and-content/hbsa-historic-machine-guns-dvd/sten-mk-ii-9mm-machine-carbine/</IRI>
+        </Annotation>
+        <Class IRI="#ActionType" />
+        <NamedIndividual IRI="#Blowback" />
+    </ClassAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label" />
+        <IRI>#Blowback</IRI>
+        <Literal>Blowback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+        <IRI>#Blowback</IRI>
+        <IRI>https://hbsa-uk.org/knowledge-and-research/hbsa-dvd-index-and-content/hbsa-historic-machine-guns-dvd/sten-mk-ii-9mm-machine-carbine/</IRI>
+    </AnnotationAssertion>
+    <Declaration>
+        <NamedIndividual IRI="#PercussionBall_36" />
+    </Declaration>
+    <ClassAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://www.nps.gov/fosm/learn/historyculture/1851-colt-navy-revolver.htm</IRI>
+        </Annotation>
+        <Class IRI="#AmmunitionType" />
+        <NamedIndividual IRI="#PercussionBall_36" />
+    </ClassAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label" />
+        <IRI>#PercussionBall_36</IRI>
+        <Literal>.36 caliber percussion ball ammunition</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+        <IRI>#PercussionBall_36</IRI>
+        <IRI>https://www.nps.gov/fosm/learn/historyculture/1851-colt-navy-revolver.htm</IRI>
+    </AnnotationAssertion>
+    <Declaration>
+        <NamedIndividual IRI="#Cartridge_303British" />
+    </Declaration>
+    <ClassAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://collection.nam.ac.uk/detail.php?acc=1993-07-242-1</IRI>
+        </Annotation>
+        <Class IRI="#CartridgeType" />
+        <NamedIndividual IRI="#Cartridge_303British" />
+    </ClassAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label" />
+        <IRI>#Cartridge_303British</IRI>
+        <Literal>.303 British cartridge</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+        <IRI>#Cartridge_303British</IRI>
+        <IRI>https://collection.nam.ac.uk/detail.php?acc=1993-07-242-1</IRI>
+    </AnnotationAssertion>
+    <DataPropertyAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://collection.nam.ac.uk/detail.php?acc=1993-07-242-1</IRI>
+        </Annotation>
+        <DataProperty IRI="#caliberDesignation" />
+        <NamedIndividual IRI="#Cartridge_303British" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">.303 British</Literal>
+    </DataPropertyAssertion>
+    <Declaration>
+        <NamedIndividual IRI="#Cartridge_792x33Kurz" />
+    </Declaration>
+    <ClassAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://library.ucdavis.edu/exhibit/firearms-history-and-the-technology-of-gun-violence/</IRI>
+        </Annotation>
+        <Class IRI="#CartridgeType" />
+        <NamedIndividual IRI="#Cartridge_792x33Kurz" />
+    </ClassAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label" />
+        <IRI>#Cartridge_792x33Kurz</IRI>
+        <Literal>7.92 x 33 mm Kurz cartridge</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+        <IRI>#Cartridge_792x33Kurz</IRI>
+        <IRI>https://library.ucdavis.edu/exhibit/firearms-history-and-the-technology-of-gun-violence/</IRI>
+    </AnnotationAssertion>
+    <DataPropertyAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://library.ucdavis.edu/exhibit/firearms-history-and-the-technology-of-gun-violence/</IRI>
+        </Annotation>
+        <DataProperty IRI="#caliberDesignation" />
+        <NamedIndividual IRI="#Cartridge_792x33Kurz" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">7.92 x 33 mm Kurz</Literal>
+    </DataPropertyAssertion>
+    <ClassAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://www.nps.gov/fosm/learn/historyculture/1851-colt-navy-revolver.htm</IRI>
+        </Annotation>
+        <Class IRI="#RevolverModel" />
+        <NamedIndividual IRI="#Colt_Model_1851_Navy" />
+    </ClassAssertion>
+    <DataPropertyAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://www.nps.gov/fosm/learn/historyculture/1851-colt-navy-revolver.htm</IRI>
+        </Annotation>
+        <DataProperty IRI="#isIllustrative" />
+        <NamedIndividual IRI="#Colt_Model_1851_Navy" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">false</Literal>
+    </DataPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://www.nps.gov/fosm/learn/historyculture/1851-colt-navy-revolver.htm</IRI>
+        </Annotation>
+        <ObjectProperty IRI="#hasActionType" />
+        <NamedIndividual IRI="#Colt_Model_1851_Navy" />
+        <NamedIndividual IRI="#SingleAction" />
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://www.nps.gov/fosm/learn/historyculture/1851-colt-navy-revolver.htm</IRI>
+        </Annotation>
+        <ObjectProperty IRI="#usesAmmunition" />
+        <NamedIndividual IRI="#Colt_Model_1851_Navy" />
+        <NamedIndividual IRI="#PercussionBall_36" />
+    </ObjectPropertyAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label" />
+        <IRI>#Colt_Model_1851_Navy</IRI>
+        <Literal>Colt Model 1851 Navy</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment" />
+        <IRI>#Colt_Model_1851_Navy</IRI>
+        <Literal>The original percussion model is represented, not a later cartridge conversion or replica. Introduction year omitted: the verified source identifies the model but does not establish its exact first-production year. Model designation is not used as a date assertion.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+        <IRI>#Colt_Model_1851_Navy</IRI>
+        <IRI>https://www.nps.gov/fosm/learn/historyculture/1851-colt-navy-revolver.htm</IRI>
+    </AnnotationAssertion>
+    <ClassAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://www.winchesterguns.com/news/historical-timeline/1860-1899.html</IRI>
+        </Annotation>
+        <Class IRI="#ShotgunModel" />
+        <NamedIndividual IRI="#Winchester_Model_1897" />
+    </ClassAssertion>
+    <DataPropertyAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://www.winchesterguns.com/news/historical-timeline/1860-1899.html</IRI>
+        </Annotation>
+        <DataProperty IRI="#isIllustrative" />
+        <NamedIndividual IRI="#Winchester_Model_1897" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">false</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://www.winchesterguns.com/news/historical-timeline/1860-1899.html</IRI>
+        </Annotation>
+        <DataProperty IRI="#introductionYear" />
+        <NamedIndividual IRI="#Winchester_Model_1897" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1897</Literal>
+    </DataPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://www.winchesterguns.com/news/historical-timeline/1860-1899.html</IRI>
+        </Annotation>
+        <ObjectProperty IRI="#hasActionType" />
+        <NamedIndividual IRI="#Winchester_Model_1897" />
+        <NamedIndividual IRI="#PumpAction" />
+    </ObjectPropertyAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label" />
+        <IRI>#Winchester_Model_1897</IRI>
+        <Literal>Winchester Model 1897</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment" />
+        <IRI>#Winchester_Model_1897</IRI>
+        <Literal>The manufacturer timeline explicitly records introduction in 1897. No specific gauge or later military configuration is asserted for the entire model.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+        <IRI>#Winchester_Model_1897</IRI>
+        <IRI>https://www.winchesterguns.com/news/historical-timeline/1860-1899.html</IRI>
+    </AnnotationAssertion>
+    <ClassAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://collection.nam.ac.uk/detail.php?acc=1993-07-242-1</IRI>
+        </Annotation>
+        <Class IRI="#MachineGunModel" />
+        <NamedIndividual IRI="#Bren_Mk_I" />
+    </ClassAssertion>
+    <DataPropertyAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://collection.nam.ac.uk/detail.php?acc=1993-07-242-1</IRI>
+        </Annotation>
+        <DataProperty IRI="#isIllustrative" />
+        <NamedIndividual IRI="#Bren_Mk_I" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">false</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://www.awm.gov.au/collection/C236000</IRI>
+        </Annotation>
+        <DataProperty IRI="#introductionYear" />
+        <NamedIndividual IRI="#Bren_Mk_I" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1937</Literal>
+    </DataPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://www.awm.gov.au/collection/C236000</IRI>
+        </Annotation>
+        <ObjectProperty IRI="#hasActionType" />
+        <NamedIndividual IRI="#Bren_Mk_I" />
+        <NamedIndividual IRI="#GasOperated" />
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://www.awm.gov.au/collection/C236000</IRI>
+        </Annotation>
+        <ObjectProperty IRI="#supportsFiringMode" />
+        <NamedIndividual IRI="#Bren_Mk_I" />
+        <NamedIndividual IRI="#Automatic" />
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://www.awm.gov.au/collection/C236000</IRI>
+        </Annotation>
+        <ObjectProperty IRI="#supportsFiringMode" />
+        <NamedIndividual IRI="#Bren_Mk_I" />
+        <NamedIndividual IRI="#Semiautomatic" />
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://collection.nam.ac.uk/detail.php?acc=1993-07-242-1</IRI>
+        </Annotation>
+        <ObjectProperty IRI="#usesAmmunition" />
+        <NamedIndividual IRI="#Bren_Mk_I" />
+        <NamedIndividual IRI="#Cartridge_303British" />
+    </ObjectPropertyAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label" />
+        <IRI>#Bren_Mk_I</IRI>
+        <Literal>Bren Mk I (.303 British)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment" />
+        <IRI>#Bren_Mk_I</IRI>
+        <Literal>Year records the start of British production, not the manufacture date of a museum specimen. The .303 Mk I is represented; later 7.62 mm conversions are excluded.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+        <IRI>#Bren_Mk_I</IRI>
+        <IRI>https://collection.nam.ac.uk/detail.php?acc=1993-07-242-1</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+        <IRI>#Bren_Mk_I</IRI>
+        <IRI>https://www.awm.gov.au/collection/C236000</IRI>
+    </AnnotationAssertion>
+    <ClassAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://collection.nam.ac.uk/detail.php?acc=1996-08-248-1</IRI>
+        </Annotation>
+        <Class IRI="#RifleModel" />
+        <NamedIndividual IRI="#StG_44" />
+    </ClassAssertion>
+    <DataPropertyAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://collection.nam.ac.uk/detail.php?acc=1996-08-248-1</IRI>
+        </Annotation>
+        <DataProperty IRI="#isIllustrative" />
+        <NamedIndividual IRI="#StG_44" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">false</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://library.ucdavis.edu/exhibit/firearms-history-and-the-technology-of-gun-violence/</IRI>
+        </Annotation>
+        <DataProperty IRI="#introductionYear" />
+        <NamedIndividual IRI="#StG_44" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1944</Literal>
+    </DataPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://collection.nam.ac.uk/detail.php?acc=1996-08-248-1</IRI>
+        </Annotation>
+        <ObjectProperty IRI="#supportsFiringMode" />
+        <NamedIndividual IRI="#StG_44" />
+        <NamedIndividual IRI="#Automatic" />
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://collection.nam.ac.uk/detail.php?acc=1996-08-248-1</IRI>
+        </Annotation>
+        <ObjectProperty IRI="#supportsFiringMode" />
+        <NamedIndividual IRI="#StG_44" />
+        <NamedIndividual IRI="#Semiautomatic" />
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://library.ucdavis.edu/exhibit/firearms-history-and-the-technology-of-gun-violence/</IRI>
+        </Annotation>
+        <ObjectProperty IRI="#usesAmmunition" />
+        <NamedIndividual IRI="#StG_44" />
+        <NamedIndividual IRI="#Cartridge_792x33Kurz" />
+    </ObjectPropertyAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label" />
+        <IRI>#StG_44</IRI>
+        <Literal>Sturmgewehr 44 (StG 44)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment" />
+        <IRI>#StG_44</IRI>
+        <Literal>Year refers to issue under the StG 44 designation as reported by the source. It is not a claim that development or earlier MP 43 production began in 1944. No action-type assertion was carried over from the demonstration.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+        <IRI>#StG_44</IRI>
+        <IRI>https://collection.nam.ac.uk/detail.php?acc=1996-08-248-1</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+        <IRI>#StG_44</IRI>
+        <IRI>https://library.ucdavis.edu/exhibit/firearms-history-and-the-technology-of-gun-violence/</IRI>
+    </AnnotationAssertion>
+    <ClassAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://www.awm.gov.au/collection/C238777</IRI>
+        </Annotation>
+        <Class IRI="#SubmachineGunModel" />
+        <NamedIndividual IRI="#STEN_Mk_II" />
+    </ClassAssertion>
+    <DataPropertyAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://www.awm.gov.au/collection/C238777</IRI>
+        </Annotation>
+        <DataProperty IRI="#isIllustrative" />
+        <NamedIndividual IRI="#STEN_Mk_II" />
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">false</Literal>
+    </DataPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://hbsa-uk.org/knowledge-and-research/hbsa-dvd-index-and-content/hbsa-historic-machine-guns-dvd/sten-mk-ii-9mm-machine-carbine/</IRI>
+        </Annotation>
+        <ObjectProperty IRI="#hasActionType" />
+        <NamedIndividual IRI="#STEN_Mk_II" />
+        <NamedIndividual IRI="#Blowback" />
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://hbsa-uk.org/knowledge-and-research/hbsa-dvd-index-and-content/hbsa-historic-machine-guns-dvd/sten-mk-ii-9mm-machine-carbine/</IRI>
+        </Annotation>
+        <ObjectProperty IRI="#supportsFiringMode" />
+        <NamedIndividual IRI="#STEN_Mk_II" />
+        <NamedIndividual IRI="#Automatic" />
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+            <IRI>https://hbsa-uk.org/knowledge-and-research/hbsa-dvd-index-and-content/hbsa-historic-machine-guns-dvd/sten-mk-ii-9mm-machine-carbine/</IRI>
+        </Annotation>
+        <ObjectProperty IRI="#usesAmmunition" />
+        <NamedIndividual IRI="#STEN_Mk_II" />
+        <NamedIndividual IRI="#Cartridge_9x19" />
+    </ObjectPropertyAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label" />
+        <IRI>#STEN_Mk_II</IRI>
+        <Literal>STEN Mk II</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment" />
+        <IRI>#STEN_Mk_II</IRI>
+        <Literal>Exact introduction year is omitted pending reconciliation of variant chronology across sources. The approximate 1942 date of an AWM specimen is not the model introduction date. Listed firing-mode assertions are not an exhaustive negative statement about other modes.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+        <IRI>#STEN_Mk_II</IRI>
+        <IRI>https://www.awm.gov.au/collection/C238777</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso" />
+        <IRI>#STEN_Mk_II</IRI>
+        <IRI>https://hbsa-uk.org/knowledge-and-research/hbsa-dvd-index-and-content/hbsa-historic-machine-guns-dvd/sten-mk-ii-9mm-machine-carbine/</IRI>
+    </AnnotationAssertion>
+</Ontology>

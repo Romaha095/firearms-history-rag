@@ -1,0 +1,195 @@
+{
+  "review_date": "2026-11-11",
+  "sources": {
+    "nps_colt": "https://www.nps.gov/fosm/learn/historyculture/1851-colt-navy-revolver.htm",
+    "winchester": "https://www.winchesterguns.com/news/historical-timeline/1860-1899.html",
+    "nam_bren": "https://collection.nam.ac.uk/detail.php?acc=1993-07-242-1",
+    "awm_bren": "https://www.awm.gov.au/collection/C236000",
+    "nam_stg": "https://collection.nam.ac.uk/detail.php?acc=1996-08-248-1",
+    "ucd_stg": "https://library.ucdavis.edu/exhibit/firearms-history-and-the-technology-of-gun-violence/",
+    "awm_sten": "https://www.awm.gov.au/collection/C238777",
+    "hbsa_sten": "https://hbsa-uk.org/knowledge-and-research/hbsa-dvd-index-and-content/hbsa-historic-machine-guns-dvd/sten-mk-ii-9mm-machine-carbine/"
+  },
+  "concepts": [
+    {
+      "iri": "#SingleAction",
+      "class": "#ActionType",
+      "label": "Single action",
+      "source": "nps_colt"
+    },
+    {
+      "iri": "#PumpAction",
+      "class": "#ActionType",
+      "label": "Pump action",
+      "source": "winchester"
+    },
+    {
+      "iri": "#GasOperated",
+      "class": "#ActionType",
+      "label": "Gas operated",
+      "source": "awm_bren"
+    },
+    {
+      "iri": "#Blowback",
+      "class": "#ActionType",
+      "label": "Blowback",
+      "source": "hbsa_sten"
+    },
+    {
+      "iri": "#PercussionBall_36",
+      "class": "#AmmunitionType",
+      "label": ".36 caliber percussion ball ammunition",
+      "source": "nps_colt"
+    },
+    {
+      "iri": "#Cartridge_303British",
+      "class": "#CartridgeType",
+      "label": ".303 British cartridge",
+      "source": "nam_bren",
+      "caliber": ".303 British"
+    },
+    {
+      "iri": "#Cartridge_792x33Kurz",
+      "class": "#CartridgeType",
+      "label": "7.92 x 33 mm Kurz cartridge",
+      "source": "ucd_stg",
+      "caliber": "7.92 x 33 mm Kurz"
+    }
+  ],
+  "replacements": [
+    {
+      "old_iri": "#Demo_Revolver",
+      "iri": "#Colt_Model_1851_Navy",
+      "label": "Colt Model 1851 Navy",
+      "class": "#RevolverModel",
+      "sources": [
+        "nps_colt"
+      ],
+      "relations": [
+        {
+          "property": "#hasActionType",
+          "target": "#SingleAction",
+          "source": "nps_colt"
+        },
+        {
+          "property": "#usesAmmunition",
+          "target": "#PercussionBall_36",
+          "source": "nps_colt"
+        }
+      ],
+      "note": "The original percussion model is represented, not a later cartridge conversion or replica. Introduction year omitted: the verified source identifies the model but does not establish its exact first-production year. Model designation is not used as a date assertion."
+    },
+    {
+      "old_iri": "#Demo_ManualShotgun",
+      "iri": "#Winchester_Model_1897",
+      "label": "Winchester Model 1897",
+      "class": "#ShotgunModel",
+      "sources": [
+        "winchester"
+      ],
+      "introduction_year": 1897,
+      "year_source": "winchester",
+      "relations": [
+        {
+          "property": "#hasActionType",
+          "target": "#PumpAction",
+          "source": "winchester"
+        }
+      ],
+      "note": "The manufacturer timeline explicitly records introduction in 1897. No specific gauge or later military configuration is asserted for the entire model."
+    },
+    {
+      "old_iri": "#Demo_MachineGun",
+      "iri": "#Bren_Mk_I",
+      "label": "Bren Mk I (.303 British)",
+      "class": "#MachineGunModel",
+      "sources": [
+        "nam_bren",
+        "awm_bren"
+      ],
+      "introduction_year": 1937,
+      "year_source": "awm_bren",
+      "relations": [
+        {
+          "property": "#hasActionType",
+          "target": "#GasOperated",
+          "source": "awm_bren"
+        },
+        {
+          "property": "#supportsFiringMode",
+          "target": "#Automatic",
+          "source": "awm_bren"
+        },
+        {
+          "property": "#supportsFiringMode",
+          "target": "#Semiautomatic",
+          "source": "awm_bren"
+        },
+        {
+          "property": "#usesAmmunition",
+          "target": "#Cartridge_303British",
+          "source": "nam_bren"
+        }
+      ],
+      "note": "Year records the start of British production, not the manufacture date of a museum specimen. The .303 Mk I is represented; later 7.62 mm conversions are excluded."
+    },
+    {
+      "old_iri": "#Demo_SelectFireRifle",
+      "iri": "#StG_44",
+      "label": "Sturmgewehr 44 (StG 44)",
+      "class": "#RifleModel",
+      "sources": [
+        "nam_stg",
+        "ucd_stg"
+      ],
+      "introduction_year": 1944,
+      "year_source": "ucd_stg",
+      "relations": [
+        {
+          "property": "#supportsFiringMode",
+          "target": "#Automatic",
+          "source": "nam_stg"
+        },
+        {
+          "property": "#supportsFiringMode",
+          "target": "#Semiautomatic",
+          "source": "nam_stg"
+        },
+        {
+          "property": "#usesAmmunition",
+          "target": "#Cartridge_792x33Kurz",
+          "source": "ucd_stg"
+        }
+      ],
+      "note": "Year refers to issue under the StG 44 designation as reported by the source. It is not a claim that development or earlier MP 43 production began in 1944. No action-type assertion was carried over from the demonstration."
+    },
+    {
+      "old_iri": "#Demo_SubmachineGun",
+      "iri": "#STEN_Mk_II",
+      "label": "STEN Mk II",
+      "class": "#SubmachineGunModel",
+      "sources": [
+        "awm_sten",
+        "hbsa_sten"
+      ],
+      "relations": [
+        {
+          "property": "#hasActionType",
+          "target": "#Blowback",
+          "source": "hbsa_sten"
+        },
+        {
+          "property": "#supportsFiringMode",
+          "target": "#Automatic",
+          "source": "hbsa_sten"
+        },
+        {
+          "property": "#usesAmmunition",
+          "target": "#Cartridge_9x19",
+          "source": "hbsa_sten"
+        }
+      ],
+      "note": "Exact introduction year is omitted pending reconciliation of variant chronology across sources. The approximate 1942 date of an AWM specimen is not the model introduction date. Listed firing-mode assertions are not an exhaustive negative statement about other modes."
+    }
+  ]
+}

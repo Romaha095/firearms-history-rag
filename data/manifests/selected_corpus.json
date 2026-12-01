@@ -1,0 +1,307 @@
+{
+  "selection_date": "2026-12-01",
+  "selection_basis": "User accepted all existing PDF sources for the project. Publication types and source limitations remain factual metadata.",
+  "documents": [
+    {
+      "document_id": "P01",
+      "path": "data/raw/papers/P01.pdf",
+      "bytes": 1366777,
+      "page_count": 12,
+      "source_url": "https://www.tandfonline.com/doi/pdf/10.1080/17416124.2023.2264089",
+      "selection": "accepted_by_user",
+      "publication_type": "journal_or_specialist_article",
+      "note": "Publisher download attempt recorded below failed; a matching PDF exists locally, but its acquisition source has not been verified."
+    },
+    {
+      "document_id": "P02",
+      "path": "data/raw/papers/P02.pdf",
+      "bytes": 717738,
+      "page_count": 42,
+      "source_url": "https://www.cambridge.org/core/journals/journal-of-the-royal-asiatic-society/article/arabians-for-guns-wahhabi-matchlocks-world-trade-and-the-rise-of-the-first-saudi-state/3606B23BB80F31DF6FF46C8ACC0BE651",
+      "selection": "accepted_by_user",
+      "publication_type": "journal_or_specialist_article",
+      "metadata": {
+        "dc.identifier": [
+          "doi:10.1017/S1356186322000219"
+        ],
+        "citation_fulltext_world_readable": [
+          ""
+        ],
+        "citation_journal_title": [
+          "Journal of the Royal Asiatic Society"
+        ],
+        "citation_publisher": [
+          "Cambridge University Press"
+        ],
+        "citation_title": [
+          "Arabians for guns: Wahhabi matchlocks, world trade, and the rise of the first Saudi state"
+        ],
+        "citation_author": [
+          "Leor Halevi"
+        ],
+        "citation_publication_date": [
+          "2023/04"
+        ],
+        "citation_online_date": [
+          "2023/01/06"
+        ],
+        "citation_volume": [
+          "33"
+        ],
+        "citation_issue": [
+          "2"
+        ],
+        "citation_firstpage": [
+          "401"
+        ],
+        "citation_lastpage": [
+          "442"
+        ],
+        "citation_issn": [
+          "1356-1863",
+          "1474-0591"
+        ],
+        "citation_keywords": [
+          "First Saudi state; eighteenth-century Najd; Wahhabism; guns; Arabian horses; world trade"
+        ],
+        "citation_pdf_url": [
+          "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/3606B23BB80F31DF6FF46C8ACC0BE651/S1356186322000219a.pdf/div-class-title-arabians-for-guns-wahhabi-matchlocks-world-trade-and-the-rise-of-the-first-saudi-state-div.pdf"
+        ],
+        "citation_abstract": [
+          "Historical explanations of the rise and expansion of the first Saudi state have given Wahhabism pride of place. Principally, they have dwelt on religion and ideology, emphasising the role of the eighteenth-century theologian Muḥammad ibn ʿAbd al-Wahhāb and arguing that his charisma, puritanical zeal, exclusivist approach to monotheistic worship, or neo-orthodox reform programme inspired a series of consequential political and military actions, beginning with the foundation of a theocratic emirate in Dirʿiyya and culminating in the conquest of much of Arabia. However much Wahhabi doctrines might have motivated warfare and state expansion, this article contends that the rise of the Saudi state depended on the spread of a new weapon—the matchlock gun. It considers the significance of firearms in regional warfare and, after making the case that they were likely to have been imported, builds up the revisionist argument that Najd had significant connections to world trade."
+        ],
+        "citation_doi": [
+          "10.1017/S1356186322000219"
+        ]
+      },
+      "pdf_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/3606B23BB80F31DF6FF46C8ACC0BE651/S1356186322000219a.pdf/div-class-title-arabians-for-guns-wahhabi-matchlocks-world-trade-and-the-rise-of-the-first-saudi-state-div.pdf"
+    },
+    {
+      "document_id": "P03",
+      "path": "data/raw/papers/P03.pdf",
+      "bytes": 290115,
+      "page_count": 19,
+      "source_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/018E8EAA0AAE07CBCF41E59EC02FA5EC/S1479591426100758a.pdf/all_political_power_comes_from_the_barrel_of_a_gun_arms_trading_gun_control_and_revolt_in_ayutthaya_16581709.pdf",
+      "selection": "accepted_by_user",
+      "publication_type": "journal_or_specialist_article",
+      "pdf_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/018E8EAA0AAE07CBCF41E59EC02FA5EC/S1479591426100758a.pdf/all_political_power_comes_from_the_barrel_of_a_gun_arms_trading_gun_control_and_revolt_in_ayutthaya_16581709.pdf"
+    },
+    {
+      "document_id": "P04",
+      "path": "data/raw/papers/P04.pdf",
+      "bytes": 411732,
+      "page_count": 16,
+      "source_url": "https://www.cambridge.org/core/journals/international-journal-of-asian-studies/article/tools-and-regalia-a-short-survey-of-the-presence-of-firearms-in-edo-japan/D4D777A9B87E58BF637D3027D2F8FA88",
+      "selection": "accepted_by_user",
+      "publication_type": "journal_or_specialist_article",
+      "metadata": {
+        "dc.identifier": [
+          "doi:10.1017/S1479591426100667"
+        ],
+        "citation_fulltext_world_readable": [
+          ""
+        ],
+        "citation_journal_title": [
+          "International Journal of Asian Studies"
+        ],
+        "citation_publisher": [
+          "Cambridge University Press"
+        ],
+        "citation_title": [
+          "Tools and regalia: a short survey of the presence of firearms in Edo Japan"
+        ],
+        "citation_author": [
+          "Arturo Galindo García"
+        ],
+        "citation_author_orcid": [
+          "0009-0004-7001-7948"
+        ],
+        "citation_online_date": [
+          "2026/04/23"
+        ],
+        "citation_firstpage": [
+          "1"
+        ],
+        "citation_lastpage": [
+          "16"
+        ],
+        "citation_issn": [
+          "1479-5914",
+          "1479-5922"
+        ],
+        "citation_keywords": [
+          "Firearm; Japan; military revolution; pageantry; regalia"
+        ],
+        "citation_pdf_url": [
+          "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/D4D777A9B87E58BF637D3027D2F8FA88/S1479591426100667a.pdf/div-class-title-tools-and-regalia-a-short-survey-of-the-presence-of-firearms-in-edo-japan-div.pdf"
+        ],
+        "citation_abstract": [
+          "Between the arrival of firearms in Japan in 1543 and the crushing of the Shimabara rebellion in 1638, Japan transformed from a fractured country in a permanent state of war into a centralized, peaceful era. However, this was only possible thanks to several transformations made by the Tokugawa regime, not least the firearm itself. The copious amounts of firearms existing in Japan became a domesticated and common element of the Edo period and were prevalent in the country’s transformation. Rather than being just tools of war that could menace the shogunate, firearms gained a range of roles, from tools to regalia, depending on their owners’ social and political context, which sheds light on their social environment."
+        ],
+        "citation_doi": [
+          "10.1017/S1479591426100667"
+        ]
+      },
+      "pdf_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/D4D777A9B87E58BF637D3027D2F8FA88/S1479591426100667a.pdf/div-class-title-tools-and-regalia-a-short-survey-of-the-presence-of-firearms-in-edo-japan-div.pdf"
+    },
+    {
+      "document_id": "P07",
+      "path": "data/raw/papers/P07.pdf",
+      "bytes": 2606236,
+      "page_count": 9,
+      "source_url": "https://americansocietyofarmscollectors.org/wp-content/uploads/2022/04/2012-B106-Colt-Brevete-Revolvers-The-Final-Chapter.pdf",
+      "selection": "accepted_by_user",
+      "publication_type": "journal_or_specialist_article",
+      "pdf_url": "https://americansocietyofarmscollectors.org/wp-content/uploads/2022/04/2012-B106-Colt-Brevete-Revolvers-The-Final-Chapter.pdf"
+    },
+    {
+      "document_id": "P08",
+      "path": "data/raw/papers/P08.pdf",
+      "bytes": 7509596,
+      "page_count": 11,
+      "source_url": "https://americansocietyofarmscollectors.org/wp-content/uploads/2022/06/2016-114-Early-short-magazine-Lee-Enfield-rifles-1902-1932-1.pdf",
+      "selection": "accepted_by_user",
+      "publication_type": "journal_or_specialist_article",
+      "pdf_url": "https://americansocietyofarmscollectors.org/wp-content/uploads/2022/06/2016-114-Early-short-magazine-Lee-Enfield-rifles-1902-1932-1.pdf"
+    },
+    {
+      "document_id": "P09",
+      "path": "data/raw/papers/P09.pdf",
+      "bytes": 1674580,
+      "page_count": 9,
+      "source_url": "https://americansocietyofarmscollectors.org/wp-content/uploads/2022/04/2010-B102-The-Thompson-Submachine-Gun-Model-of-191.pdf",
+      "selection": "accepted_by_user",
+      "publication_type": "journal_or_specialist_article",
+      "pdf_url": "https://americansocietyofarmscollectors.org/wp-content/uploads/2022/04/2010-B102-The-Thompson-Submachine-Gun-Model-of-191.pdf"
+    },
+    {
+      "document_id": "P10",
+      "path": "data/raw/papers/P10.pdf",
+      "bytes": 2610143,
+      "page_count": 13,
+      "source_url": "https://americansocietyofarmscollectors.org/wp-content/uploads/2022/04/2010-B101-John-C-Garand-s-Rifles-His-Very-Own.pdf",
+      "selection": "accepted_by_user",
+      "publication_type": "journal_or_specialist_article",
+      "pdf_url": "https://americansocietyofarmscollectors.org/wp-content/uploads/2022/04/2010-B101-John-C-Garand-s-Rifles-His-Very-Own.pdf"
+    },
+    {
+      "document_id": "P11",
+      "path": "data/raw/papers/P11.pdf",
+      "bytes": 2280266,
+      "page_count": 11,
+      "source_url": "https://americansocietyofarmscollectors.org/wp-content/uploads/2022/04/2015-B111-Winchester-Model-1895-the-WWI-Russian-Contract.pdf",
+      "selection": "accepted_by_user",
+      "publication_type": "journal_or_specialist_article",
+      "pdf_url": "https://americansocietyofarmscollectors.org/wp-content/uploads/2022/04/2015-B111-Winchester-Model-1895-the-WWI-Russian-Contract.pdf"
+    },
+    {
+      "document_id": "P12",
+      "path": "data/raw/papers/P12.pdf",
+      "bytes": 1501752,
+      "page_count": 5,
+      "source_url": "https://americansocietyofarmscollectors.org/wp-content/uploads/2022/04/2012-B106-Automatic-Priming-Systems.pdf",
+      "selection": "accepted_by_user",
+      "publication_type": "journal_or_specialist_article",
+      "pdf_url": "https://americansocietyofarmscollectors.org/wp-content/uploads/2022/04/2012-B106-Automatic-Priming-Systems.pdf"
+    },
+    {
+      "document_id": "P13",
+      "path": "data/raw/papers/P13.pdf",
+      "bytes": 1570039,
+      "page_count": 16,
+      "source_url": "https://ojs.library.carleton.ca/index.php/pcharm/article/download/1462/1317",
+      "selection": "accepted_by_user",
+      "publication_type": "conference_paper",
+      "pdf_url": "https://ojs.library.carleton.ca/index.php/pcharm/article/download/1462/1317"
+    },
+    {
+      "document_id": "S01",
+      "path": "data/raw/papers/S01.pdf",
+      "bytes": 215973,
+      "page_count": 3,
+      "source_url": "https://www.unodc.org/documents/organized-crime/Firearms/Firearms_classification.pdf",
+      "selection": "accepted_by_user",
+      "publication_type": "institutional_excerpt",
+      "pdf_url": "https://www.unodc.org/documents/organized-crime/Firearms/Firearms_classification.pdf"
+    },
+    {
+      "document_id": "S02",
+      "path": "data/raw/papers/S02.pdf",
+      "bytes": 878700,
+      "page_count": 60,
+      "source_url": "https://www.smallarmssurvey.org/resource/global-development-and-production-self-loading-service-rifles-1896-present-working-paper",
+      "selection": "accepted_by_user",
+      "publication_type": "working_paper",
+      "pdf_url": "https://www.smallarmssurvey.org/sites/default/files/resources/SAS-WP25-Self-loading-rifles.pdf"
+    },
+    {
+      "document_id": "S03",
+      "path": "data/raw/papers/S03.pdf",
+      "bytes": 363194,
+      "page_count": 2,
+      "source_url": "https://www.smallarmssurvey.org/resource/military-assault-rifles-research-note-25",
+      "selection": "accepted_by_user",
+      "publication_type": "research_note",
+      "pdf_url": "https://www.smallarmssurvey.org/sites/default/files/resources/SAS-Research-Note-25.pdf"
+    },
+    {
+      "document_id": "S04",
+      "path": "data/raw/papers/S04.pdf",
+      "bytes": 1001919,
+      "page_count": 80,
+      "source_url": "https://www.smallarmssurvey.org/resource/chambering-next-round-emergent-small-calibre-cartridge-technologies-working-paper-23",
+      "selection": "accepted_by_user",
+      "publication_type": "working_paper",
+      "pdf_url": "https://www.smallarmssurvey.org/sites/default/files/resources/SAS-WP23-cartridge-technologies.pdf"
+    },
+    {
+      "document_id": "S05",
+      "path": "data/raw/papers/S05.pdf",
+      "bytes": 18464170,
+      "page_count": 36,
+      "source_url": "https://asc.army.mil/docs/pubs/alt/archives/1979/May-Jun_1979.PDF",
+      "selection": "accepted_by_user",
+      "publication_type": "magazine_issue",
+      "title": "Army Research, Development & Acquisition, May–June 1979 (complete issue; M-16 article PDF pages 14–15)",
+      "pdf_url": "https://asc.army.mil/docs/pubs/alt/archives/1979/May-Jun_1979.PDF",
+      "note": "Supplementary source; initial extraction only. Full screening and rights review pending."
+    },
+    {
+      "document_id": "S06",
+      "path": "data/raw/papers/S06.pdf",
+      "bytes": 2145695,
+      "page_count": 34,
+      "source_url": "https://correlatesofwar.org/wp-content/uploads/arms_technology_data.pdf",
+      "selection": "accepted_by_user",
+      "publication_type": "research_paper",
+      "title": "Arms Diffusion, War, and Repression: Introducing the COW Arms Technology Data, 1816–2023",
+      "pdf_url": "https://correlatesofwar.org/wp-content/uploads/arms_technology_data.pdf",
+      "note": "Supplementary source; initial extraction only. Full screening and rights review pending."
+    },
+    {
+      "document_id": "S07",
+      "path": "data/raw/papers/S07.pdf",
+      "bytes": 363649,
+      "page_count": 9,
+      "source_url": "https://smallarmssurvey.org/sites/default/files/resources/SAS_ISdP_UNIDIR_WorkingPaper_2024_PrivatelyMadeSALW_EN.pdf",
+      "selection": "accepted_by_user",
+      "publication_type": "working_paper",
+      "title": "The growing and multifaceted global threat of privately made and other non-industrial small arms and light weapons",
+      "pdf_url": "https://smallarmssurvey.org/sites/default/files/resources/SAS_ISdP_UNIDIR_WorkingPaper_2024_PrivatelyMadeSALW_EN.pdf",
+      "note": "Supplementary source; initial extraction only. Full screening and rights review pending."
+    },
+    {
+      "document_id": "S08",
+      "path": "data/raw/papers/S08.pdf",
+      "bytes": 456973,
+      "page_count": 11,
+      "source_url": "https://open.icm.edu.pl/items/f1f83c67-b4fe-43eb-8036-110b58ed8604/full",
+      "selection": "accepted_by_user",
+      "publication_type": "policy_analysis",
+      "title": "Next Generation Squad Weapon – A revolution in combat weapons for U.S. Army infantry?",
+      "pdf_url": "https://open.icm.edu.pl/bitstreams/e1b832b5-eb6b-4745-93cc-f0c9635f4c9c/download",
+      "license": "CC BY-NC-SA 4.0 as stated in repository metadata; verify actual file when obtained.",
+      "note": "User supplied local PDF after automated download encountered CAPTCHA. English-language policy analysis; licence stated on first page."
+    }
+  ]
+}
