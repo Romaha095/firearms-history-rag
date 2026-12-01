@@ -15,9 +15,10 @@ from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
 if __package__:
-    from . import answer_generation, ontology, search
+    from . import answer_generation, judge, ontology, search
 else:
     import answer_generation
+    import judge
     import ontology
     import search
 
@@ -28,6 +29,7 @@ JUDGE_URL = os.environ.get("RAG_JUDGE_URL", "http://127.0.0.1:8102")
 REQUEST_TIMEOUT = float(os.environ.get("RAG_REQUEST_TIMEOUT", "300"))
 MODEL_LOCK = Lock()
 ANSWER_LOCK = asyncio.Lock()
+JUDGE_LOCK = asyncio.Lock()
 INDEX_DIR = Path(os.environ.get("RAG_INDEX_DIR", Path(__file__).resolve().parent / "artifacts/indexes"))
 INDEX_PATH = os.environ.get("RAG_INDEX_PATH")
 ONTOLOGY_PATH = Path(os.environ.get("RAG_ONTOLOGY_PATH", Path(__file__).resolve().parents[1] / "weapons.owx"))
@@ -231,8 +233,7 @@ async def search_documents(request: SearchRequest):
         raise HTTPException(status_code=500, detail="Search index is invalid or unreadable") from error
 
 
-@app.post("/drafts/answer")
-async def draft_answer(request: DraftAnswerRequest):
+async def create_draft(request: DraftAnswerRequest, revise=False):
     if not request.question.strip():
         raise HTTPException(status_code=422, detail="Question must not be blank")
     retrieval = await search_documents(SearchRequest(query=request.question, limit=5, document_ids=request.document_ids, ontology=request.ontology))
@@ -243,6 +244,8 @@ async def draft_answer(request: DraftAnswerRequest):
         evidence, messages = await run_in_threadpool(answer_generation.fit_context, request.question, evidence, MODEL_ROOT / "answer-int4" / "tokenizer.json")
     except (OSError, ValueError, KeyError, TypeError, RuntimeError) as error:
         raise HTTPException(status_code=500, detail="Unable to prepare verified PDF page references and context") from error
+    if revise:
+        messages[0]["content"] += " A previous draft contained claims unsupported by their citations. Revise carefully: omit unsupported details and cite only evidence that directly supports each claim."
     async with ANSWER_LOCK:
         for attempt in range(2):
             current_messages = messages if attempt == 0 else [{"role": "system", "content": messages[0]["content"] + " Your previous response was invalid. Return valid JSON with only allowed citation IDs."}, messages[1]]
@@ -258,3 +261,42 @@ async def draft_answer(request: DraftAnswerRequest):
                     raise HTTPException(status_code=502, detail="Answer model returned invalid citations or malformed output") from error
         cited = {citation for claim in claims for citation in claim["citations"]}
         return {"status": "unverified_draft" if claims else "insufficient_evidence", "reason": None if claims else "model_abstained", "verified": False, "claims": claims, "evidence": [item for item in evidence if not claims or item["id"] in cited], "index": retrieval["index"], "chunk_sha256": retrieval["chunk_sha256"]}
+
+
+@app.post("/drafts/answer")
+async def draft_answer(request: DraftAnswerRequest):
+    return await create_draft(request)
+
+
+async def judge_claim(question, claim, evidence):
+    try:
+        messages = judge.make_messages(question, claim, evidence)
+        await run_in_threadpool(judge.validate_context, messages, MODEL_ROOT / "judge-tokenizer" / "tokenizer.json")
+    except (KeyError, ValueError, TypeError) as error:
+        raise HTTPException(status_code=500, detail="Unable to prepare judge context") from error
+    async with JUDGE_LOCK:
+        for attempt in range(2):
+            current_messages = messages if attempt == 0 else [{"role": "system", "content": messages[0]["content"] + " Reply with exactly YES or NO."}, messages[1]]
+            response = await chat(ChatRequest(model="judge", messages=current_messages, max_tokens=16, temperature=0))
+            try:
+                choice = response["choices"][0]
+                if choice.get("finish_reason") == "length":
+                    raise ValueError("Judge response was truncated")
+                return judge.parse_verdict(choice["message"]["content"])
+            except (KeyError, IndexError, TypeError, ValueError) as error:
+                if attempt == 1:
+                    raise HTTPException(status_code=502, detail="Judge returned an invalid verdict") from error
+
+
+@app.post("/ask")
+async def ask(request: DraftAnswerRequest):
+    for attempt in range(2):
+        draft = await create_draft(request, revise=attempt > 0)
+        if draft["status"] == "insufficient_evidence":
+            return {"status": "insufficient_evidence", "reason": draft["reason"], "claims": [], "evidence": [], "judge_checked": False, "index": draft["index"]}
+        verdicts = []
+        for claim in draft["claims"]:
+            verdicts.append(await judge_claim(request.question, claim, draft["evidence"]))
+        if all(verdicts):
+            return {"status": "judge_approved", "judge_checked": True, "judge_model": "Gemma 3 27B QAT Q4_0", "claims": draft["claims"], "evidence": draft["evidence"], "index": draft["index"], "chunk_sha256": draft["chunk_sha256"], "revision_count": attempt}
+    return {"status": "judge_rejected", "reason": "One or more claims failed evidence checking after revision", "claims": [], "evidence": [], "judge_checked": True, "index": draft["index"], "revision_count": 1}
