@@ -245,7 +245,7 @@ async def create_draft(request: DraftAnswerRequest, revise=False):
     except (OSError, ValueError, KeyError, TypeError, RuntimeError) as error:
         raise HTTPException(status_code=500, detail="Unable to prepare verified PDF page references and context") from error
     if revise:
-        messages[0]["content"] += " A previous draft contained claims unsupported by their citations. Revise carefully: omit unsupported details and cite only evidence that directly supports each claim."
+        messages[0]["content"] += " A previous draft failed evidence or consistency checks. Omit unsupported details. If sources disagree, explicitly attribute each version to its source and acknowledge the disagreement without choosing a winner."
     async with ANSWER_LOCK:
         for attempt in range(2):
             current_messages = messages if attempt == 0 else [{"role": "system", "content": messages[0]["content"] + " Your previous response was invalid. Return valid JSON with only allowed citation IDs."}, messages[1]]
@@ -260,17 +260,18 @@ async def create_draft(request: DraftAnswerRequest, revise=False):
                 if attempt == 1:
                     raise HTTPException(status_code=502, detail="Answer model returned invalid citations or malformed output") from error
         cited = {citation for claim in claims for citation in claim["citations"]}
-        return {"status": "unverified_draft" if claims else "insufficient_evidence", "reason": None if claims else "model_abstained", "verified": False, "claims": claims, "evidence": [item for item in evidence if not claims or item["id"] in cited], "index": retrieval["index"], "chunk_sha256": retrieval["chunk_sha256"]}
+        return {"status": "unverified_draft" if claims else "insufficient_evidence", "reason": None if claims else "model_abstained", "verified": False, "claims": claims, "evidence": [item for item in evidence if not claims or item["id"] in cited], "index": retrieval["index"], "chunk_sha256": retrieval["chunk_sha256"], "_review_evidence": evidence}
 
 
 @app.post("/drafts/answer")
 async def draft_answer(request: DraftAnswerRequest):
-    return await create_draft(request)
+    draft = await create_draft(request)
+    draft.pop("_review_evidence", None)
+    return draft
 
 
-async def judge_claim(question, claim, evidence):
+async def judge_messages(messages):
     try:
-        messages = judge.make_messages(question, claim, evidence)
         await run_in_threadpool(judge.validate_context, messages, MODEL_ROOT / "judge-tokenizer" / "tokenizer.json")
     except (KeyError, ValueError, TypeError) as error:
         raise HTTPException(status_code=500, detail="Unable to prepare judge context") from error
@@ -288,15 +289,32 @@ async def judge_claim(question, claim, evidence):
                     raise HTTPException(status_code=502, detail="Judge returned an invalid verdict") from error
 
 
+async def judge_claim(question, claim, evidence):
+    try:
+        messages = judge.make_messages(question, claim, evidence)
+    except (KeyError, ValueError, TypeError) as error:
+        raise HTTPException(status_code=500, detail="Unable to prepare judge context") from error
+    return await judge_messages(messages)
+
+
+async def judge_answer(question, claims, evidence):
+    try:
+        messages = judge.make_answer_messages(question, claims, evidence)
+    except (KeyError, ValueError, TypeError) as error:
+        raise HTTPException(status_code=500, detail="Unable to prepare judge context") from error
+    return await judge_messages(messages)
+
+
 @app.post("/ask")
 async def ask(request: DraftAnswerRequest):
     for attempt in range(2):
         draft = await create_draft(request, revise=attempt > 0)
         if draft["status"] == "insufficient_evidence":
             return {"status": "insufficient_evidence", "reason": draft["reason"], "claims": [], "evidence": [], "judge_checked": False, "index": draft["index"]}
+        review_evidence = draft.pop("_review_evidence", draft["evidence"])
         verdicts = []
         for claim in draft["claims"]:
             verdicts.append(await judge_claim(request.question, claim, draft["evidence"]))
-        if all(verdicts):
+        if all(verdicts) and await judge_answer(request.question, draft["claims"], review_evidence):
             return {"status": "judge_approved", "judge_checked": True, "judge_model": "Gemma 3 27B QAT Q4_0", "claims": draft["claims"], "evidence": draft["evidence"], "index": draft["index"], "chunk_sha256": draft["chunk_sha256"], "revision_count": attempt}
-    return {"status": "judge_rejected", "reason": "One or more claims failed evidence checking after revision", "claims": [], "evidence": [], "judge_checked": True, "index": draft["index"], "revision_count": 1}
+    return {"status": "judge_rejected", "reason": "The answer failed evidence or consistency checking after revision", "claims": [], "evidence": [], "judge_checked": True, "index": draft["index"], "revision_count": 1}
