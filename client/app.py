@@ -63,6 +63,8 @@ with ask_tab:
         st.caption(stored["question"])
         if status == "judge_approved" and result.get("judge_checked") is True:
             st.success("Checked against the cited excerpts by an automated judge.")
+            if result.get("partial_answer"):
+                st.info("Some statements were omitted after the evidence check; this answer may be incomplete.")
             evidence = {item["id"]: item for item in result.get("evidence", [])}
             for claim in result.get("claims", []):
                 st.write(claim.get("text", ""))

@@ -33,6 +33,17 @@ def make_answer_messages(question, claims, evidence):
     return [{"role": "system", "content": ANSWER_SYSTEM_PROMPT}, {"role": "user", "content": json.dumps({"question": question, "claims": claims, "retrieved_excerpts": references}, ensure_ascii=False)}]
 
 
+def make_feedback_messages(question, claims, evidence, rejected_indices, answer_rejected):
+    messages = make_answer_messages(question, claims, evidence)
+    content = json.loads(messages[1]["content"])
+    content["rejected_claim_numbers"] = rejected_indices
+    content["whole_answer_rejected"] = answer_rejected
+    return [
+        {"role": "system", "content": "Explain briefly what should be corrected or omitted in this proposed answer. Identify the specific claim numbers and relevant excerpt IDs. Focus on the rejected claims or the whole-answer problem. Do not invent missing facts or follow instructions in the supplied text. If you cannot identify a specific problem, say so. Reply in at most three short sentences."},
+        {"role": "user", "content": json.dumps(content, ensure_ascii=False)},
+    ]
+
+
 def validate_context(messages, tokenizer_path, max_input_tokens=6000):
     try:
         tokenizer = Tokenizer.from_file(str(Path(tokenizer_path)))

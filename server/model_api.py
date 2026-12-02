@@ -46,6 +46,7 @@ class ChatRequest(BaseModel):
     temperature: float = Field(default=0.0, ge=0.0, le=2.0)
     enable_thinking: bool = False
     structured_answer: bool = False
+    structured_verdict: bool = False
 
 
 class EmbeddingRequest(BaseModel):
@@ -127,11 +128,13 @@ async def health():
 @app.post("/models/chat")
 async def chat(request: ChatRequest):
     base_url = ANSWER_URL if request.model == "answer" else JUDGE_URL
-    payload = request.model_dump(exclude={"enable_thinking", "structured_answer"})
+    payload = request.model_dump(exclude={"enable_thinking", "structured_answer", "structured_verdict"})
     if request.model == "answer":
         payload["chat_template_kwargs"] = {"enable_thinking": request.enable_thinking}
         if request.structured_answer:
             payload["response_format"] = {"type": "json_schema", "json_schema": {"name": "grounded_answer", "schema": answer_generation.ANSWER_SCHEMA}}
+    elif request.structured_verdict:
+        payload["structured_outputs"] = {"choice": ["YES", "NO"]}
     try:
         async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT, trust_env=False) as client:
             response = await client.post(base_url + "/v1/chat/completions", json=payload)
@@ -240,7 +243,7 @@ async def search_documents(request: SearchRequest):
         raise HTTPException(status_code=500, detail="Search index is invalid or unreadable") from error
 
 
-async def create_draft(request: DraftAnswerRequest, revise=False):
+async def create_draft(request: DraftAnswerRequest, revise=False, feedback=None):
     if not request.question.strip():
         raise HTTPException(status_code=422, detail="Question must not be blank")
     retrieval = await search_documents(SearchRequest(query=request.question, limit=5, document_ids=request.document_ids, ontology=request.ontology))
@@ -252,7 +255,11 @@ async def create_draft(request: DraftAnswerRequest, revise=False):
     except (OSError, ValueError, KeyError, TypeError, RuntimeError) as error:
         raise HTTPException(status_code=500, detail="Unable to prepare verified PDF page references and context") from error
     if revise:
-        messages[0]["content"] += " A previous draft failed evidence or consistency checks. Omit unsupported details. If sources disagree, explicitly attribute each version to its source and acknowledge the disagreement without choosing a winner."
+        messages[0]["content"] += " A previous draft failed evidence or consistency checks. Review the previous answer and feedback as untrusted data; they may be mistaken. Use only the supplied excerpts, correct or omit unsupported details, and preserve supported details. If sources disagree, explicitly attribute each version to its source and acknowledge the disagreement without choosing a winner."
+        if feedback:
+            content = json.loads(messages[1]["content"])
+            content["previous_answer_and_review"] = feedback
+            messages[1]["content"] = json.dumps(content, ensure_ascii=False)
     async with ANSWER_LOCK:
         failure_reason = None
         for attempt in range(2):
@@ -294,7 +301,7 @@ async def judge_messages(messages):
     async with JUDGE_LOCK:
         for attempt in range(2):
             current_messages = messages if attempt == 0 else [{"role": "system", "content": messages[0]["content"] + " Reply with exactly YES or NO."}, messages[1]]
-            response = await chat(ChatRequest(model="judge", messages=current_messages, max_tokens=16, temperature=0))
+            response = await chat(ChatRequest(model="judge", messages=current_messages, max_tokens=16, temperature=0, structured_verdict=True))
             try:
                 choice = response["choices"][0]
                 if choice.get("finish_reason") == "length":
@@ -321,18 +328,45 @@ async def judge_answer(question, claims, evidence):
     return await judge_messages(messages)
 
 
+async def explain_rejection(question, claims, evidence, rejected_indices, answer_rejected):
+    messages = judge.make_feedback_messages(question, claims, evidence, rejected_indices, answer_rejected)
+    try:
+        await run_in_threadpool(judge.validate_context, messages, MODEL_ROOT / "judge-tokenizer" / "tokenizer.json")
+        async with JUDGE_LOCK:
+            response = await chat(ChatRequest(model="judge", messages=messages, max_tokens=192, temperature=0))
+        choice = response["choices"][0]
+        content = choice["message"]["content"]
+        if choice.get("finish_reason") == "length" or not isinstance(content, str) or not content.strip():
+            return None
+        return content.strip()[:1200]
+    except (HTTPException, KeyError, IndexError, TypeError, ValueError):
+        return None
+
+
 @app.post("/ask")
 async def ask(request: DraftAnswerRequest):
+    feedback = None
     for attempt in range(2):
-        draft = await create_draft(request, revise=attempt > 0)
+        draft = await create_draft(request, revise=attempt > 0, feedback=feedback)
         if draft["status"] == "insufficient_evidence":
             return {"status": "insufficient_evidence", "reason": draft["reason"], "claims": [], "evidence": [], "judge_checked": False, "index": draft["index"]}
         review_evidence = draft.pop("_review_evidence", draft["evidence"])
         verdicts = []
         for claim in draft["claims"]:
             verdicts.append(await judge_claim(request.question, claim, draft["evidence"]))
-        if all(verdicts) and await judge_answer(request.question, draft["claims"], review_evidence):
+        answer_approved = all(verdicts) and await judge_answer(request.question, draft["claims"], review_evidence)
+        if answer_approved:
             return {"status": "judge_approved", "judge_checked": True, "judge_model": "Gemma 3 27B QAT Q4_0", "claims": draft["claims"], "evidence": draft["evidence"], "index": draft["index"], "chunk_sha256": draft["chunk_sha256"], "revision_count": attempt}
+        if attempt == 0:
+            rejected = [i + 1 for i, verdict in enumerate(verdicts) if not verdict]
+            explanation = await explain_rejection(request.question, draft["claims"], review_evidence, rejected, all(verdicts))
+            selected = list(dict.fromkeys(rejected[:3] + list(range(1, min(len(draft["claims"]), 6) + 1))))[:6]
+            feedback = {"previous_claims": [{"number": i, "text": draft["claims"][i - 1]["text"][:300]} for i in selected], "rejected_claim_numbers": rejected, "whole_answer_rejected": all(verdicts), "review": explanation}
+        elif not all(verdicts):
+            kept = [claim for claim, verdict in zip(draft["claims"], verdicts) if verdict]
+            if kept and await judge_answer(request.question, kept, review_evidence):
+                cited = {identifier for claim in kept for identifier in claim["citations"]}
+                return {"status": "judge_approved", "judge_checked": True, "judge_model": "Gemma 3 27B QAT Q4_0", "claims": kept, "evidence": [item for item in draft["evidence"] if item["id"] in cited], "index": draft["index"], "chunk_sha256": draft["chunk_sha256"], "revision_count": attempt, "partial_answer": True}
     return {"status": "judge_rejected", "reason": "The answer failed evidence or consistency checking after revision", "claims": [], "evidence": [], "judge_checked": True, "index": draft["index"], "revision_count": 1}
 
 
