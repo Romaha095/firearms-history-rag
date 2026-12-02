@@ -5,6 +5,7 @@ import logging
 import os
 import math
 import sqlite3
+import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from threading import Lock
@@ -246,7 +247,9 @@ async def search_documents(request: SearchRequest):
 async def create_draft(request: DraftAnswerRequest, revise=False, feedback=None):
     if not request.question.strip():
         raise HTTPException(status_code=422, detail="Question must not be blank")
+    search_started = time.perf_counter()
     retrieval = await search_documents(SearchRequest(query=request.question, limit=5, document_ids=request.document_ids, ontology=request.ontology))
+    search_seconds = time.perf_counter() - search_started
     if not retrieval["results"]:
         return {"status": "insufficient_evidence", "reason": "no_search_results", "verified": False, "claims": [], "evidence": [], "index": retrieval["index"]}
     try:
@@ -260,6 +263,7 @@ async def create_draft(request: DraftAnswerRequest, revise=False, feedback=None)
             content = json.loads(messages[1]["content"])
             content["previous_answer_and_review"] = feedback
             messages[1]["content"] = json.dumps(content, ensure_ascii=False)
+    generation_started = time.perf_counter()
     async with ANSWER_LOCK:
         failure_reason = None
         for attempt in range(2):
@@ -283,13 +287,14 @@ async def create_draft(request: DraftAnswerRequest, revise=False, feedback=None)
                 if attempt == 1:
                     raise HTTPException(status_code=502, detail=f"Answer model output failed validation: {failure_reason}") from error
         cited = {citation for claim in claims for citation in claim["citations"]}
-        return {"status": "unverified_draft" if claims else "insufficient_evidence", "reason": None if claims else "model_abstained", "verified": False, "claims": claims, "evidence": [item for item in evidence if not claims or item["id"] in cited], "index": retrieval["index"], "chunk_sha256": retrieval["chunk_sha256"], "_review_evidence": evidence}
+        return {"status": "unverified_draft" if claims else "insufficient_evidence", "reason": None if claims else "model_abstained", "verified": False, "claims": claims, "evidence": [item for item in evidence if not claims or item["id"] in cited], "index": retrieval["index"], "chunk_sha256": retrieval["chunk_sha256"], "_review_evidence": evidence, "_timing": {"search_seconds": round(search_seconds, 3), "generation_seconds": round(time.perf_counter() - generation_started, 3), "generation_attempts": attempt + 1}}
 
 
 @app.post("/drafts/answer")
 async def draft_answer(request: DraftAnswerRequest):
     draft = await create_draft(request)
     draft.pop("_review_evidence", None)
+    draft.pop("_timing", None)
     return draft
 
 
@@ -345,29 +350,49 @@ async def explain_rejection(question, claims, evidence, rejected_indices, answer
 
 @app.post("/ask")
 async def ask(request: DraftAnswerRequest):
+    started = time.perf_counter()
+    timings = []
+
+    def finish(result):
+        result["timing"] = {"server_seconds": round(time.perf_counter() - started, 3), "passes": timings}
+        return result
+
     feedback = None
     for attempt in range(2):
+        pass_started = time.perf_counter()
         draft = await create_draft(request, revise=attempt > 0, feedback=feedback)
+        timing = {"draft_seconds": round(time.perf_counter() - pass_started, 3), **draft.pop("_timing", {})}
+        timings.append(timing)
         if draft["status"] == "insufficient_evidence":
-            return {"status": "insufficient_evidence", "reason": draft["reason"], "claims": [], "evidence": [], "judge_checked": False, "index": draft["index"]}
+            return finish({"status": "insufficient_evidence", "reason": draft["reason"], "claims": [], "evidence": [], "judge_checked": False, "index": draft["index"]})
         review_evidence = draft.pop("_review_evidence", draft["evidence"])
         verdicts = []
+        judge_started = time.perf_counter()
         for claim in draft["claims"]:
             verdicts.append(await judge_claim(request.question, claim, draft["evidence"]))
+        timing["claim_checks"] = len(verdicts)
+        timing["claim_judge_seconds"] = round(time.perf_counter() - judge_started, 3)
+        answer_started = time.perf_counter()
         answer_approved = all(verdicts) and await judge_answer(request.question, draft["claims"], review_evidence)
+        timing["whole_answer_judge_seconds"] = round(time.perf_counter() - answer_started, 3) if all(verdicts) else 0
         if answer_approved:
-            return {"status": "judge_approved", "judge_checked": True, "judge_model": "Gemma 3 27B QAT Q4_0", "claims": draft["claims"], "evidence": draft["evidence"], "index": draft["index"], "chunk_sha256": draft["chunk_sha256"], "revision_count": attempt}
+            return finish({"status": "judge_approved", "judge_checked": True, "judge_model": "Gemma 3 27B QAT Q4_0", "claims": draft["claims"], "evidence": draft["evidence"], "index": draft["index"], "chunk_sha256": draft["chunk_sha256"], "revision_count": attempt})
         if attempt == 0:
             rejected = [i + 1 for i, verdict in enumerate(verdicts) if not verdict]
+            feedback_started = time.perf_counter()
             explanation = await explain_rejection(request.question, draft["claims"], review_evidence, rejected, all(verdicts))
+            timing["feedback_seconds"] = round(time.perf_counter() - feedback_started, 3)
             selected = list(dict.fromkeys(rejected[:3] + list(range(1, min(len(draft["claims"]), 6) + 1))))[:6]
             feedback = {"previous_claims": [{"number": i, "text": draft["claims"][i - 1]["text"][:300]} for i in selected], "rejected_claim_numbers": rejected, "whole_answer_rejected": all(verdicts), "review": explanation}
         elif not all(verdicts):
             kept = [claim for claim, verdict in zip(draft["claims"], verdicts) if verdict]
-            if kept and await judge_answer(request.question, kept, review_evidence):
+            partial_started = time.perf_counter()
+            partial_approved = kept and await judge_answer(request.question, kept, review_evidence)
+            timing["partial_judge_seconds"] = round(time.perf_counter() - partial_started, 3) if kept else 0
+            if partial_approved:
                 cited = {identifier for claim in kept for identifier in claim["citations"]}
-                return {"status": "judge_approved", "judge_checked": True, "judge_model": "Gemma 3 27B QAT Q4_0", "claims": kept, "evidence": [item for item in draft["evidence"] if item["id"] in cited], "index": draft["index"], "chunk_sha256": draft["chunk_sha256"], "revision_count": attempt, "partial_answer": True}
-    return {"status": "judge_rejected", "reason": "The answer failed evidence or consistency checking after revision", "claims": [], "evidence": [], "judge_checked": True, "index": draft["index"], "revision_count": 1}
+                return finish({"status": "judge_approved", "judge_checked": True, "judge_model": "Gemma 3 27B QAT Q4_0", "claims": kept, "evidence": [item for item in draft["evidence"] if item["id"] in cited], "index": draft["index"], "chunk_sha256": draft["chunk_sha256"], "revision_count": attempt, "partial_answer": True})
+    return finish({"status": "judge_rejected", "reason": "The answer failed evidence or consistency checking after revision", "claims": [], "evidence": [], "judge_checked": True, "index": draft["index"], "revision_count": 1})
 
 
 @app.get("/documents")

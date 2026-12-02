@@ -1,4 +1,5 @@
 import os
+import time
 
 import streamlit as st
 
@@ -50,8 +51,10 @@ with ask_tab:
                 payload["document_ids"] = selected
             try:
                 with st.spinner("Searching the collection and checking the answer. This may take a few minutes."):
+                    started = time.perf_counter()
                     response = request_json(server_url, "POST", "/ask", payload)
-                st.session_state["answer"] = {"response": response, "question": question, "server_url": server_url}
+                    request_seconds = time.perf_counter() - started
+                st.session_state["answer"] = {"response": response, "question": question, "server_url": server_url, "request_seconds": request_seconds}
             except ApiError as error:
                 st.session_state.pop("answer", None)
                 st.error(str(error))
@@ -61,6 +64,12 @@ with ask_tab:
         status = result.get("status")
         st.subheader("Answer")
         st.caption(stored["question"])
+        timing = result.get("timing")
+        if timing:
+            with st.expander("Response time"):
+                st.write(f"Client request: {stored.get('request_seconds', 0):.1f} s · Server: {timing.get('server_seconds', 0):.1f} s")
+                for number, item in enumerate(timing.get("passes", []), 1):
+                    st.write(f"Pass {number}: search {item.get('search_seconds', 0):.1f} s · generation {item.get('generation_seconds', 0):.1f} s · {item.get('claim_checks', 0)} claim checks {item.get('claim_judge_seconds', 0):.1f} s · answer check {item.get('whole_answer_judge_seconds', 0):.1f} s · review {item.get('feedback_seconds', 0):.1f} s · partial answer check {item.get('partial_judge_seconds', 0):.1f} s")
         if status == "judge_approved" and result.get("judge_checked") is True:
             st.success("Checked against the cited excerpts by an automated judge.")
             if result.get("partial_answer"):
